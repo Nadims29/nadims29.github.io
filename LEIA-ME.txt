@@ -1,23 +1,16 @@
-PROJETO MARATONA PoA — VERSÃO 2.4
+PROJETO MARATONA PoA — VERSÃO 2.5
 
-Esta versão foi refinada para se aproximar da referência visual aprovada:
-- Foto em banner horizontal com marca ilustrada integrada à área clara da imagem.
-- Linha decorativa e corações discretos.
-- Cartão da Maratona e contagem regressiva sobre a fotografia, com ilustração de ponte.
-- Indicadores com proporções, ícones e tipografia mais próximos da referência.
-- Cabeçalho “Semana atual” incorporado ao painel semanal.
-- Gráficos lado a lado, com mais altura, escala e acabamento.
-- Cartão de quilometragem do casal com barras individuais.
-- Navegação inferior com item selecionado em formato de cápsula.
+Ajustes finos solicitados após a revisão visual:
+- Menor distância entre o nome do projeto e Franklin + Amanda.
+- Corações reposicionados para decorar a marca sem cobrir o texto ou os rostos.
+- Linha curva reposicionada abaixo da assinatura.
+- Botões superiores com dimensões fixas, sem padding excedente, alinhados e com espaçamento uniforme.
 
-Data da prova: 06/06/2027.
-
-Mantém Supabase, autenticação, planos e registros individuais, compartilhamento do grupo.
+Mantém o layout, a fotografia, o Supabase, os logins, os planos e os registros da versão anterior.
 
 PUBLICAÇÃO
 1. Extraia o ZIP.
-2. Envie todos os arquivos para a raiz do repositório GitHub Pages, substituindo os anteriores.
-3. Faça commit na branch main.
-4. Aguarde o deploy. O cache do aplicativo foi atualizado para v2.4.
+2. Envie todos os arquivos à raiz do repositório GitHub Pages, substituindo os anteriores.
+3. Faça commit na branch main e aguarde o deploy.
 
-Não execute o SQL novamente e não altere o projeto Supabase.
+Não execute o SQL novamente nem altere a configuração do Supabase.

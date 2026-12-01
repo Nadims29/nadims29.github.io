@@ -351,6 +351,30 @@ body{background:var(--cream);color:var(--ink)}
  .tabs button b{font-size:18px}
 }
 </style>
+
+<style>
+/* v2.5 — alinhamento fino da marca, ornamentos e controles do banner */
+.hero-brand{gap:6px}
+.hero-brand-copy strong{line-height:.99}
+.hero-brand-copy span{margin-top:3px}
+.hero-heart-one{left:34px;top:-25px;font-size:34px;opacity:.82}
+.hero-heart-two{left:225px;right:auto;top:75px;font-size:35px;opacity:.78}
+.hero-swoosh{left:-12px;top:82px;width:94%;height:48px}
+.hero-swoosh path{stroke-width:2}
+.top{top:14px;right:16px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-actions .iconbtn{box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0!important;margin:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;line-height:1;font-size:18px;flex:0 0 44px}
+@media(max-width:650px){
+ .hero-brand{left:15px;top:42px;gap:4px}
+ .hero-brand-copy span{margin-top:2px}
+ .hero-heart-one{left:28px;top:-21px;font-size:30px}
+ .hero-heart-two{left:205px;top:69px;font-size:31px}
+ .hero-swoosh{left:-11px;top:75px;width:96%;height:42px}
+ .top{top:10px;right:11px}
+ .top-actions{gap:7px}
+ .top-actions .iconbtn{width:38px;height:38px;min-width:38px;flex-basis:38px;font-size:16px}
+}
+</style>
 </head>
 <body>
 <div id="authGate"><div class="authbox">
@@ -384,7 +408,7 @@ body{background:var(--cream);color:var(--ink)}
       </div>
       <span class="hero-heart hero-heart-one">♡</span>
       <span class="hero-heart hero-heart-two">♡</span>
-      <svg class="hero-swoosh" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M2 54 C95 5 180 82 285 34 S370 15 398 8" fill="none" stroke="#df8879" stroke-width="2.2" opacity=".72"/></svg>
+      <svg class="hero-swoosh" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M2 48 C92 14 170 61 255 31 S340 18 398 10" fill="none" stroke="#df8879" stroke-width="2.2" opacity=".72"/></svg>
     </div>
     <div class="race-count-card">
       <div class="race-name"><span class="race-calendar">▦</span><span><strong id="raceNameDisplay">Maratona de Porto Alegre</strong><small id="raceDateDisplay">06 de junho de 2027</small></span></div>
