@@ -21,3 +21,10 @@ VERSÃO 2.8
 - Backup e importação permanecem na aba Ajustes.
 - Sair da conta foi incluído na seção Conta da aba Ajustes.
 - Cache do aplicativo atualizado para v2.8.
+
+
+VERSÃO 2.9
+- Restaurado o design do banner da página inicial conforme a versão 2.7.
+- Mantida a remoção dos botões superiores em todas as páginas.
+- Backup e sair da conta permanecem na aba Ajustes.
+- Cache atualizado para v2.9.
