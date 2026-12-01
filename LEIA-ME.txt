@@ -14,3 +14,10 @@ PUBLICAÇÃO
 3. Faça commit na branch main e aguarde o deploy.
 
 Não execute o SQL novamente nem altere a configuração do Supabase.
+
+
+VERSÃO 2.8
+- Removidos os atalhos flutuantes Sair, Backup e Ajustes do topo de todas as telas.
+- Backup e importação permanecem na aba Ajustes.
+- Sair da conta foi incluído na seção Conta da aba Ajustes.
+- Cache do aplicativo atualizado para v2.8.

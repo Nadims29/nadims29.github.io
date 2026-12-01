@@ -368,11 +368,6 @@ body{background:var(--cream);color:var(--ink)}
 </div></div>
 
 <div class="wrap">
-<header class="top">
-  <div class="brand project-wordmark" aria-hidden="true"></div>
-  <div class="top-actions"><span class="userchip" id="userChip"></span><button class="iconbtn" id="signOutBtn" title="Sair da conta" aria-label="Sair da conta"><span class="action-symbol" aria-hidden="true">↪</span><span class="action-label">Sair</span></button><button class="iconbtn" id="exportBtn" title="Exportar backup" aria-label="Exportar backup"><span class="action-symbol" aria-hidden="true">⇩</span><span class="action-label">Backup</span></button><button class="iconbtn" id="settingsBtn" title="Configurações" aria-label="Configurações"><span class="action-symbol" aria-hidden="true">⚙</span><span class="action-label">Ajustes</span></button></div>
-</header>
-
 <section id="dashboard" class="view active">
   <div class="photo-hero">
     <img src="./couple-photo.jpg" alt="Franklin e Amanda correndo juntos" class="couple-photo">
@@ -478,7 +473,12 @@ body{background:var(--cream);color:var(--ink)}
     <p class="hint">Seus registros são sincronizados na sua conta. Você pode exportar um backup JSON. Os demais participantes do grupo podem visualizar seus resultados, mas não editar seus registros.</p>
     <div class="actions"><button class="btn" id="backupBtn">Exportar backup JSON</button><button class="btn" id="restoreBtn">Importar backup JSON</button><button class="btn ghost" id="resetBtn">Reiniciar dados</button></div>
   </div>
-  <div class="section-head"><h2>Sobre o Projeto Maratona PoA</h2></div><div class="card"><p class="hint">Versão 2.1 · Identidade visual do casal, data oficial da prova, login individual e sincronização compartilhada · Funciona offline após ser instalado/carregado uma primeira vez em endereço HTTPS. Não substitui orientação de treinador ou avaliação profissional.</p></div>
+  <div class="section-head"><h2>Conta</h2></div>
+  <div class="card">
+    <p class="hint">Encerre sua sessão neste dispositivo. Seus treinos e configurações sincronizados permanecem salvos na sua conta.</p>
+    <button class="btn ghost" id="settingsSignOutBtn">Sair da conta</button>
+  </div>
+  <div class="section-head"><h2>Sobre o Projeto Maratona PoA</h2></div><div class="card"><p class="hint">Versão 2.8 · Identidade visual do casal, data oficial da prova, login individual e sincronização compartilhada · Funciona offline após ser instalado/carregado uma primeira vez em endereço HTTPS. Não substitui orientação de treinador ou avaliação profissional.</p></div>
 </section>
 </div>
 
@@ -687,13 +687,13 @@ function saveWorkout(done){let {w,i}=activeWorkout,k=workoutId(w,i);state.logs[k
 function closeModal(){document.getElementById("modal").classList.remove("open")}
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pace-marathon-backup.json";a.click();URL.revokeObjectURL(a.href)}
 function importData(file){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.logs)throw Error();state=x;save();alert("Backup importado.")}catch(e){alert("Arquivo inválido.")}};r.readAsText(file)}
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>setTab(b.dataset.goto));document.getElementById("settingsBtn").onclick=()=>setTab("settings");document.getElementById("closeModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>setTab(b.dataset.goto));document.getElementById("closeModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 document.getElementById("weekStrip").onclick=e=>{let b=e.target.closest("[data-week]");if(b){selectedWeek=Number(b.dataset.week);renderPlan()}};document.addEventListener("click",e=>{let c=e.target.closest("[data-workout]");if(c){let [w,i]=c.dataset.workout.split("-").map(Number);openWorkout(w,i)}});
 document.getElementById("saveSettings").onclick=()=>{state.settings={raceDate:"2027-06-06",raceName:"Maratona de Porto Alegre",goalTime:document.getElementById("goalTime").value||"04:59:00"};save();fillSettings();alert("Configurações salvas.")};
-document.getElementById("exportBtn").onclick=exportData;document.getElementById("backupBtn").onclick=exportData;document.getElementById("restoreBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("importBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("fileInput").onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=""};
+document.getElementById("backupBtn").onclick=exportData;document.getElementById("restoreBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("importBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("fileInput").onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=""};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("Apagar todos os registros deste dispositivo? Exporte um backup antes, se necessário.")){state={settings:{raceDate:"2027-06-06",raceName:"Maratona de Porto Alegre",goalTime:"04:59:00"},logs:{},strength:[]};save();fillSettings()}};
 document.getElementById("addStrength").onclick=()=>{document.getElementById("modalTitle").textContent="Registrar musculação";document.getElementById("modalBody").innerHTML=`<div class="field"><label>Tipo de sessão</label><select id="sType"><option>Força — membros inferiores</option><option>Força — membros superiores</option><option>Core e estabilidade</option><option>Mobilidade / recuperação</option><option>Treino geral</option></select></div><div class="field"><label>Data</label><input id="sDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Observações</label><textarea id="sNotes"></textarea></div><div class="actions"><button class="btn primary" id="sSave">Salvar sessão</button></div>`;document.getElementById("modal").classList.add("open");document.getElementById("sSave").onclick=()=>{state.strength.push({type:document.getElementById("sType").value,date:document.getElementById("sDate").value,notes:document.getElementById("sNotes").value});save();closeModal()}};
-document.getElementById("settingsBtn").title="Configurações";document.getElementById("settingsBtn").onclick=()=>setTab("settings");
+
 fillSettings();render();
 document.getElementById("loginBtn").onclick=()=>authenticate("login");
 document.getElementById("signupBtn").onclick=()=>authenticate("signup");
@@ -701,48 +701,15 @@ document.getElementById("createGroupBtn").onclick=createGroup;
 document.getElementById("joinGroupBtn").onclick=joinGroup;
 document.getElementById("refreshSharedBtn").onclick=refreshShared;
 document.getElementById("copyInviteBtn").onclick=()=>navigator.clipboard?.writeText(currentProject?.invite_code||"");
-document.getElementById("signOutBtn").onclick=async()=>{await sb?.auth.signOut();currentUser=null;currentProject=null;showAuth("Você saiu da sua conta.")};
+document.getElementById("settingsSignOutBtn").onclick=async()=>{if(confirm("Deseja realmente sair da sua conta neste dispositivo?")){await sb?.auth.signOut();currentUser=null;currentProject=null;showAuth("Você saiu da sua conta.")}};
 if(!cloudReady){showAuth("Antes de usar o login, configure o Supabase seguindo o arquivo LEIA-ME.");}
 else {sb.auth.getSession().then(({data})=>{if(data.session)activateUser(data.session.user);else showAuth()});sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session&&!currentUser)activateUser(session.user);if(event==="SIGNED_OUT"){currentUser=null;showAuth()}});}
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script>
 </body></html>
+
+
 <style>
-/* v2.7 — banner mais alto, botões compactos e marca mais próxima */
-.top{top:12px!important;right:14px!important;z-index:10}
-.top-actions{display:flex!important;align-items:center!important;gap:8px!important}
-.top-actions .iconbtn{
-  width:48px!important;height:48px!important;min-width:48px!important;flex:0 0 48px!important;
-  padding:0!important;border-radius:50%!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  background:#fffdf2ed!important;border:1px solid #fff!important;color:#4e693e!important;
-  box-shadow:0 3px 10px #3c321a20!important;line-height:1!important;font-size:21px!important;
-}
-.action-symbol{font-size:21px!important;line-height:1!important}
-.action-label{display:none!important}
-.photo-hero{height:auto!important;aspect-ratio:1.72/1!important;min-height:0!important;position:relative;background:#f8f4e9 url('./couple-photo.jpg') center/cover no-repeat}
-.couple-photo{width:100%;height:100%;object-fit:contain!important;object-position:center center!important;background:transparent}
-.photo-overlay{background:linear-gradient(90deg,#f8f4e9c9 0%,#f8f4e965 19%,transparent 43%)!important}
-.hero-brand{left:24px!important;top:34px!important;width:43%!important;max-width:310px!important;gap:6px!important}
-.hero-brand-copy strong{line-height:1.02!important}
-.hero-brand-copy span{margin-top:0!important}
-.hero-heart-one{left:118px!important;top:-4px!important;font-size:28px!important}
-.hero-heart-two{left:310px!important;right:auto!important;top:128px!important;font-size:25px!important}
-.hero-swoosh{left:0!important;top:164px!important;width:48%!important;height:34px!important}
-@media(max-width:650px){
- .top{top:9px!important;right:9px!important}
- .top-actions{gap:6px!important}
- .top-actions .iconbtn{width:39px!important;height:39px!important;min-width:39px!important;flex-basis:39px!important;font-size:18px!important}
- .action-symbol{font-size:18px!important}
- .photo-hero{aspect-ratio:1.62/1!important;height:auto!important;border-radius:0 0 18px 18px!important;margin-bottom:8px!important}
- .couple-photo{object-position:center 43%!important}
- .hero-brand{left:12px!important;top:29px!important;width:48%!important;gap:4px!important}
- .hero-runner{width:37px!important;height:44px!important;flex-basis:37px!important}
- .hero-brand-copy strong{font-size:clamp(17px,4.1vw,23px)!important;line-height:1.0!important}
- .hero-brand-copy span{font-size:8px!important;margin-top:0!important}
- .hero-heart-one{left:90px!important;top:-5px!important;font-size:23px!important}
- .hero-heart-two{left:205px!important;top:102px!important;font-size:21px!important}
- .hero-swoosh{left:0!important;top:132px!important;width:55%!important;height:26px!important}
- .race-count-card{width:46%!important;left:9px!important;bottom:8px!important}
-}
+/* v2.8 — cabeçalho sem atalhos flutuantes; ações de conta em Ajustes */
+header.top{display:none!important}
 </style>
