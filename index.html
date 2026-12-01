@@ -61,6 +61,31 @@ body{background:linear-gradient(180deg,#f4f0e8 0%,#fbf9f5 45%,#f4f0e8 100%);colo
 }
 @media(min-width:800px){.photo-hero{height:390px}.dashboard-grid{grid-template-columns:1fr 1fr}.goal-card{padding:17px}.goal-card strong{font-size:25px}}
 </style>
+
+<style>
+/* Ajustes finos da versão 2.2 a partir da visualização real no celular */
+.wrap{padding-top:7px}
+.top{margin:0 0 8px;min-height:48px;align-items:center}
+.project-wordmark{display:flex;align-items:center;min-height:44px;margin-left:2px}
+.project-wordmark>div>span{display:block;font-size:14px;font-weight:900;letter-spacing:.055em;line-height:1.15;color:#35462f}
+.project-wordmark small{display:block;margin-top:4px;font-size:10px;letter-spacing:.14em;color:#a16f66;font-weight:850}
+.project-wordmark small i{font-style:normal;color:#df8879;font-size:12px}
+.photo-hero{margin-top:0;height:350px}
+.photo-overlay{background:linear-gradient(0deg,#17231c8c 0%,#17231c20 22%,transparent 43%)}
+.couple-photo{object-position:center 24%;filter:none}
+.race-count-card{left:14px;bottom:14px;width:min(68%,370px)}
+@media(max-width:650px){
+ .wrap{padding:7px 12px 22px}
+ .top{margin-bottom:7px;min-height:44px}
+ .project-wordmark>div>span{font-size:13px;letter-spacing:.045em}
+ .project-wordmark small{font-size:9px;margin-top:3px}
+ .photo-hero{height:335px;margin-bottom:10px;border-radius:22px}
+ .couple-photo{object-position:center 23%}
+ .photo-overlay{background:linear-gradient(0deg,#17231c8c 0%,#17231c18 23%,transparent 43%)}
+ .race-count-card{left:11px;bottom:11px;width:69%;padding:10px 12px}
+ .goal-row{margin-top:9px}
+}
+</style>
 </head>
 <body>
 <div id="authGate"><div class="authbox">
@@ -76,7 +101,7 @@ body{background:linear-gradient(180deg,#f4f0e8 0%,#fbf9f5 45%,#f4f0e8 100%);colo
 
 <div class="wrap">
 <header class="top">
-  <div class="brand"><div class="logo">PM</div><div style="font-size:12px;letter-spacing:.07em">PROJETO MARATONA PoA<small>FRANKLIN + AMANDA</small></div></div>
+  <div class="brand project-wordmark"><div><span>PROJETO MARATONA PoA</span><small>FRANKLIN + AMANDA <i>♥</i></small></div></div>
   <div class="top-actions"><span class="userchip" id="userChip"></span><button class="iconbtn" id="signOutBtn" title="Sair">⇥</button><button class="iconbtn" id="exportBtn" title="Exportar dados">↥</button><button class="iconbtn" id="settingsBtn" title="Configurações">⚙</button></div>
 </header>
 
@@ -84,8 +109,6 @@ body{background:linear-gradient(180deg,#f4f0e8 0%,#fbf9f5 45%,#f4f0e8 100%);colo
   <div class="photo-hero">
     <img src="./couple-photo.jpg" alt="Franklin e Amanda correndo juntos" class="couple-photo">
     <div class="photo-overlay"></div>
-    <div class="photo-brand"><div class="brand-mark">PM <span>♡</span></div><div><div class="photo-title">Projeto<br>Maratona PoA</div><div class="photo-subtitle">FRANKLIN + AMANDA <span>♥</span></div></div></div>
-    <button class="photo-bell" id="settingsShortcut" aria-label="Abrir configurações">⚙</button>
     <div class="race-count-card">
       <div class="race-name"><span class="race-calendar">▦</span><span><strong id="raceNameDisplay">Maratona de Porto Alegre</strong><small id="raceDateDisplay">06 de junho de 2027</small></span></div>
       <div class="countdown" id="countdown">187 dias</div><div class="bridge-mark">♡</div>
@@ -381,7 +404,7 @@ function saveWorkout(done){let {w,i}=activeWorkout,k=workoutId(w,i);state.logs[k
 function closeModal(){document.getElementById("modal").classList.remove("open")}
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pace-marathon-backup.json";a.click();URL.revokeObjectURL(a.href)}
 function importData(file){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.logs)throw Error();state=x;save();alert("Backup importado.")}catch(e){alert("Arquivo inválido.")}};r.readAsText(file)}
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>setTab(b.dataset.goto));document.getElementById("settingsBtn").onclick=()=>setTab("settings");document.getElementById("settingsShortcut").onclick=()=>setTab("settings");document.getElementById("closeModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>setTab(b.dataset.goto));document.getElementById("settingsBtn").onclick=()=>setTab("settings");document.getElementById("closeModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 document.getElementById("weekStrip").onclick=e=>{let b=e.target.closest("[data-week]");if(b){selectedWeek=Number(b.dataset.week);renderPlan()}};document.addEventListener("click",e=>{let c=e.target.closest("[data-workout]");if(c){let [w,i]=c.dataset.workout.split("-").map(Number);openWorkout(w,i)}});
 document.getElementById("saveSettings").onclick=()=>{state.settings={raceDate:"2027-06-06",raceName:"Maratona de Porto Alegre",goalTime:document.getElementById("goalTime").value||"04:59:00"};save();fillSettings();alert("Configurações salvas.")};
 document.getElementById("exportBtn").onclick=exportData;document.getElementById("backupBtn").onclick=exportData;document.getElementById("restoreBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("importBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("fileInput").onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=""};

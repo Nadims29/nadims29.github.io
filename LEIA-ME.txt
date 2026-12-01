@@ -1,16 +1,20 @@
-PROJETO MARATONA PoA — VERSÃO 2.1
+PROJETO MARATONA PoA — VERSÃO 2.2
 
 Data oficial: 06/06/2027 — Maratona de Porto Alegre.
-Meta: 42,195 km em menos de 5 horas.
 
-Atualização visual: interface clara e acolhedora, foto fornecida por Franklin e Amanda, verde-sálvia, off-white, coral e pequenos detalhes de coração. Indicadores esportivos continuam prioritários.
+Ajustes solicitados após teste no celular:
+- Retirada do monograma PM; marca textual “PROJETO MARATONA PoA”.
+- Remoção do texto duplicado sobre a foto.
+- Remoção do botão flutuante que encobria a imagem.
+- Redução do espaço vertical entre cabeçalho, foto e indicadores.
+- Remoção do gradiente claro sobre o lado esquerdo da foto para preservar a visibilidade dos rostos.
 
-A integração com Supabase, os logins individuais, os planejamentos e registros individuais e a visualização compartilhada foram preservados.
+A integração com Supabase, os logins individuais, planejamentos e registros foram preservados.
 
 PUBLICAÇÃO
-1. Substitua os arquivos existentes na raiz do repositório GitHub Pages pelos arquivos desta pasta.
-2. Inclua o arquivo novo `couple-photo.jpg`.
-3. Faça commit na branch main e aguarde a publicação.
-4. O service worker foi atualizado para a versão 2.1 e substitui o cache anterior após carregar a nova versão.
+1. Substitua os arquivos existentes na raiz do GitHub Pages pelos arquivos deste ZIP.
+2. Inclua `couple-photo.jpg`.
+3. Faça commit na branch main.
+4. Aguarde o Pages publicar e reabra o aplicativo. O cache foi atualizado para a versão 2.2.
 
-A URL atual do GitHub Pages e a configuração do Supabase permanecem as mesmas. Nunca use a chave service_role no arquivo config.js.
+A URL do GitHub Pages e as configurações do Supabase permanecem as mesmas.
