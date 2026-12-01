@@ -1,0 +1,35 @@
+PROJETO MARATONA PoA — VERSÃO 2.0
+
+O QUE ESTA VERSÃO IMPLEMENTA
+- Cadastro e login individual por e-mail e senha (Supabase Auth).
+- Dados e planejamento separados por usuário.
+- Sincronização dos próprios registros na nuvem.
+- Grupo com convite por código para exatamente dois participantes.
+- Visualização compartilhada dos resultados de ambos.
+- Cada usuário só pode alterar os próprios dados; o outro participante tem acesso de leitura.
+- Migração inicial: ao entrar pela primeira vez, os dados locais existentes são enviados para a conta, se ainda não houver dados na nuvem.
+
+PARA ATIVAR (configuração única do projeto)
+1. Crie um projeto gratuito no Supabase: https://supabase.com/
+2. No painel do projeto, abra SQL Editor e execute todo o arquivo supabase_setup.sql.
+3. Em Project Settings > API, copie Project URL e a chave publishable (ou anon legacy).
+4. Cole os dois valores no arquivo config.js. Não use nem compartilhe a chave service_role.
+5. Publique TODOS os arquivos desta pasta em um host HTTPS (por exemplo, Netlify ou GitHub Pages). O PWA não deve ser aberto por file://.
+6. No Supabase Authentication > URL Configuration, configure a URL publicada como Site URL e adicione-a às Redirect URLs.
+7. Em Authentication > Providers > Email, configure a confirmação de e-mail conforme preferir. Se estiver habilitada, cada pessoa precisa confirmar o e-mail antes de entrar.
+8. Abra o endereço publicado. Franklin cria sua conta, entra e cria o grupo. Compartilha o código de convite com Amanda. Amanda cria a própria conta e usa o código na aba Projeto.
+
+SEGURANÇA E LIMITAÇÕES
+- A chave publishable/anon é própria para uso no navegador; a segurança é aplicada pelas políticas RLS do SQL.
+- NUNCA coloque a chave service_role no config.js.
+- O grupo limita a participação a duas contas. Os dados compartilhados são de leitura; alterações só podem ser feitas pelo dono.
+- O código de convite funciona como uma credencial: compartilhe apenas com Amanda.
+- O projeto Supabase e a hospedagem ainda precisam ser criados pelo proprietário. Este pacote não está publicado nem conectado a uma instância Supabase real.
+- O login exige internet. Após autenticar, a interface pode abrir offline, mas a sincronização exige conexão.
+- O app não possui recuperação de senha customizada nesta versão; pode ser feita pelo fluxo de redefinição do Supabase, a ser habilitado/configurado.
+
+ARQUIVOS
+- index.html: aplicativo
+- config.js: configuração do Supabase
+- supabase_setup.sql: tabelas, funções e políticas de segurança
+- manifest.webmanifest, sw.js, icon.svg: instalação PWA

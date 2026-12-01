@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="Painel pessoal de preparação para maratona.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Projeto Maratona PoA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1117;--panel:#121c25;--panel2:#17232e;--line:#263541;--muted:#8fa2b2;--text:#edf4f8;--lime:#b7f34a;--cyan:#50d6d0;--orange:#ffad5c;--red:#ff7272;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3542 0,transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding-bottom:88px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.12em}.logo{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#101820;display:grid;place-items:center;font-weight:1000;font-size:20px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.18em;margin-top:2px}.top-actions{display:flex;gap:8px}.iconbtn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 12px}.btn.primary{background:var(--lime);color:#111a20;border-color:var(--lime);font-weight:800}.btn.ghost{background:transparent}.hero{background:linear-gradient(120deg,#1a303b,#13202a 65%);border:1px solid #314550;border-radius:24px;padding:22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #49616a;border-radius:50%;right:-55px;top:-90px;box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff04}.eyebrow{color:var(--lime);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(29px,6vw,48px);line-height:1;margin:10px 0 8px;letter-spacing:-.04em}.sub{color:#a8bac5;font-size:13px}.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;max-width:580px}.metric span{display:block;color:#93a7b3;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}.progress{height:7px;background:#30424b;border-radius:20px;overflow:hidden;margin-top:15px;max-width:580px}.progress i{display:block;height:100%;background:var(--lime);width:0;border-radius:20px;transition:width .2s}.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 12px;gap:12px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.02em}.muted{color:var(--muted)}.small{font-size:12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.card .label{color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.card .value{font-size:25px;font-weight:850;margin-top:5px;font-variant-numeric:tabular-nums}.week-strip{display:flex;gap:7px;overflow:auto;padding:2px 0 8px}.week-pill{flex:0 0 auto;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--panel);color:var(--muted);min-width:58px}.week-pill.active{background:var(--lime);border-color:var(--lime);color:#101820;font-weight:900}.workouts{display:grid;gap:10px}.workout{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:16px}.day{background:#22323e;border-radius:12px;padding:8px 3px;text-align:center;font-size:10px;color:var(--muted);font-weight:800}.day b{display:block;font-size:16px;color:var(--text)}.workout h3{font-size:14px;margin:0 0 4px}.workout p{font-size:12px;color:var(--muted);margin:0}.status{font-size:10px;border-radius:30px;padding:6px 9px;background:#25333b;color:#aebdc5;white-space:nowrap}.status.done{background:#263c24;color:var(--lime)}.status.next{background:#203d42;color:var(--cyan)}.tabs{position:fixed;bottom:0;left:0;right:0;background:#101820ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.tabs button{background:none;border:0;color:var(--muted);padding:7px 18px;font-size:11px;display:grid;gap:4px;justify-items:center}.tabs button b{font-size:19px;font-weight:500}.tabs button.active{color:var(--lime)}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select,.field input,.field select,.field textarea{background:#0e171e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;outline:none}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted);font-weight:700}.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.table tr:last-child td{border-bottom:0}.tag{color:var(--lime);font-size:10px;font-weight:800}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:end;justify-content:center;z-index:10;padding:12px}.modal.open{display:flex}.sheet{width:min(620px,100%);max-height:90vh;overflow:auto;background:#14212b;border:1px solid #334754;border-radius:22px;padding:20px;box-shadow:0 20px 70px #0009}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheet h2{font-size:19px;margin:0}.close{background:none;border:0;color:var(--muted);font-size:24px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hint{color:var(--muted);font-size:11px;line-height:1.5}.barrow{display:flex;align-items:center;gap:10px;margin:12px 0}.barrow span{width:35px;color:var(--muted);font-size:11px}.bar{height:8px;background:#263741;border-radius:9px;flex:1;overflow:hidden}.bar i{display:block;height:100%;background:var(--cyan);border-radius:9px}.barrow b{width:45px;text-align:right;font-size:11px}.settingsrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}@media(max-width:650px){.wrap{padding:14px 13px 25px}.cards{grid-template-columns:1fr 1fr}.cards .card:last-child{grid-column:span 2}.hero{padding:19px}.workout{grid-template-columns:48px 1fr}.workout .status{grid-column:2;justify-self:start}.formgrid{grid-template-columns:1fr 1fr}.tabs button{padding:7px 13px}}@media(min-width:800px){.modal{align-items:center}.hero{padding:28px}.main-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.main-grid .section-head{margin-top:0}}
+#authGate{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}#authGate.show{display:flex}.authbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}.authbox h1{font-size:25px;margin:0 0 8px}.authbox .field input{width:100%}.authmsg{min-height:20px;color:var(--orange);font-size:12px}.userchip{font-size:10px;color:var(--lime);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.membercard{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--panel2)}.membercard strong{display:block}.memberstats{font-size:11px;color:var(--muted);text-align:right}@media(max-width:650px){.top-actions{gap:5px}.userchip{display:none}}
+</style>
+</head>
+<body>
+<div id="authGate"><div class="authbox">
+  <div class="eyebrow">PROJETO MARATONA PoA</div><h1>A preparação é compartilhada. O acesso é individual.</h1>
+  <p class="hint">Entre com sua conta ou crie seu acesso. Franklin e Amanda terão planejamentos e registros próprios, com visualização mútua dos resultados.</p>
+  <div class="field"><label>Seu nome</label><input id="authName" placeholder="Franklin ou Amanda"></div>
+  <div class="field"><label>E-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+  <div class="field"><label>Senha</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres"></div>
+  <div class="authmsg" id="authMsg"></div>
+  <div class="actions"><button class="btn primary" id="loginBtn">Entrar</button><button class="btn" id="signupBtn">Criar conta</button></div>
+  <p class="hint">A conta é individual. Use o mesmo e-mail e senha em seus dispositivos. A senha é gerenciada pelo serviço de autenticação, não pelo aplicativo.</p>
+</div></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">PM</div><div style="font-size:12px;letter-spacing:.07em">PROJETO MARATONA PoA<small>FRANKLIN + AMANDA</small></div></div>
+  <div class="top-actions"><span class="userchip" id="userChip"></span><button class="iconbtn" id="signOutBtn" title="Sair">⇥</button><button class="iconbtn" id="exportBtn" title="Exportar dados">↥</button><button class="iconbtn" id="settingsBtn" title="Configurações">⚙</button></div>
+</header>
+
+<section id="dashboard" class="view active">
+  <div class="hero">
+    <div class="eyebrow">Missão · Maratona 2027</div>
+    <h1>42,195 <span style="color:var(--lime)">KM</span></h1>
+    <div class="sub" id="raceLine">Meta: sub 5h · Defina a data da prova nas configurações</div>
+    <div class="hero-grid">
+      <div class="metric"><span>Ritmo-alvo</span><strong>7:06<span style="font-size:12px">/km</span></strong></div>
+      <div class="metric"><span>Semana atual</span><strong id="heroWeek">01/24</strong></div>
+      <div class="metric"><span>Volume da semana</span><strong id="heroVolume">0 km</strong></div>
+    </div>
+    <div class="progress"><i id="heroProgress"></i></div>
+    <div class="sub" id="progressLabel" style="margin-top:7px">0% dos treinos concluídos</div>
+  </div>
+  <div class="section-head"><h2>Resumo de performance</h2><span class="small muted" id="weekLabel">Semana 1</span></div>
+  <div class="cards">
+    <div class="card"><div class="label">Planejado</div><div class="value" id="plannedKm">29 km</div></div>
+    <div class="card"><div class="label">Realizado</div><div class="value" id="doneKm">0 km</div></div>
+    <div class="card"><div class="label">Treinos concluídos</div><div class="value" id="doneCount">0/3</div></div>
+  </div>
+  <div class="main-grid" style="margin-top:24px">
+    <div>
+      <div class="section-head"><h2>Treinos da semana</h2><button class="btn ghost small" data-goto="plan">Ver plano →</button></div>
+      <div class="workouts" id="dashWorkouts"></div>
+    </div>
+    <div>
+      <div class="section-head"><h2>Consistência</h2><span class="small muted">Últimas 6 semanas</span></div>
+      <div class="card" id="consistency"></div>
+      <div class="section-head"><h2 style="margin-top:10px">Próximo marco</h2></div>
+      <div class="card"><div class="eyebrow">Longão-chave</div><div class="value" id="nextLong">14 km</div><div class="sub" id="nextLongText">Construir base com conforto.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="view">
+  <div class="section-head"><div><div class="eyebrow">Training calendar</div><h2>Plano de 24 semanas</h2></div><span class="small muted">3 corridas / semana</span></div>
+  <div class="week-strip" id="weekStrip"></div>
+  <div class="card" style="margin:8px 0 14px"><div class="row" style="display:flex;justify-content:space-between;gap:10px"><div><div class="label">Fase</div><strong id="phaseName">Construção da base</strong></div><div style="text-align:right"><div class="label">Volume previsto</div><strong id="weekTotal">29 km</strong></div></div><p class="hint" id="phaseHint" style="margin-bottom:0"></p></div>
+  <div class="workouts" id="planWorkouts"></div>
+  <p class="hint">Toque em um treino para registrar o resultado, ajustar a sessão ou marcar como concluída. Quilometragens são referências e devem ser adaptadas à recuperação.</p>
+</section>
+
+<section id="history" class="view">
+  <div class="section-head"><div><div class="eyebrow">Progress tracking</div><h2>Histórico</h2></div><button class="btn ghost small" id="importBtn">Importar backup</button></div>
+  <div class="cards">
+    <div class="card"><div class="label">Km realizados</div><div class="value" id="totalKm">0</div></div>
+    <div class="card"><div class="label">Corridas registradas</div><div class="value" id="totalRuns">0</div></div>
+    <div class="card"><div class="label">Ritmo médio</div><div class="value" id="avgPace">—</div></div>
+  </div>
+  <div class="section-head"><h2>Volume semanal</h2></div><div class="card" id="historyBars"></div>
+  <div class="section-head"><h2>Atividades registradas</h2></div>
+  <div class="tablewrap"><table class="table"><thead><tr><th>Data / semana</th><th>Atividade</th><th>Distância</th><th>Tempo</th><th>Ritmo</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+  <div class="section-head"><h2>Musculação</h2><button class="btn primary small" id="addStrength">+ Registrar</button></div>
+  <div id="strengthList" class="workouts"></div>
+</section>
+
+<section id="project" class="view">
+  <div class="section-head"><div><div class="eyebrow">Franklin + Amanda</div><h2>Visão compartilhada</h2></div><span class="small muted" id="groupStatus">Sem grupo</span></div>
+  <div class="card" id="groupSetup">
+    <p class="hint">Crie o grupo Projeto Maratona PoA e compartilhe o código de convite com a outra pessoa. Ou entre usando um código que ela já criou.</p>
+    <div class="actions"><button class="btn primary" id="createGroupBtn">Criar grupo</button></div>
+    <div class="field"><label>Código de convite</label><input id="inviteCode" placeholder="Ex.: A1B2C3D4" autocapitalize="characters"></div>
+    <button class="btn" id="joinGroupBtn">Entrar em um grupo</button>
+    <p class="hint" id="inviteResult"></p>
+  </div>
+  <div id="sharedArea" style="display:none">
+    <div class="card"><div class="label">Código para convidar</div><div class="value" id="myInviteCode" style="font-size:24px;letter-spacing:.12em">--------</div><div class="actions"><button class="btn" id="copyInviteBtn">Copiar código</button></div><p class="hint">Compartilhe somente com a pessoa que participará do projeto.</p></div>
+    <div class="section-head"><h2>Participantes</h2><button class="btn ghost small" id="refreshSharedBtn">Atualizar</button></div>
+    <div id="membersList"></div>
+    <p class="hint">Os dados exibidos aqui são somente para visualização. Cada participante registra e altera apenas o próprio planejamento e os próprios treinos.</p>
+  </div>
+</section>
+
+<section id="settings" class="view">
+  <div class="section-head"><div><div class="eyebrow">Personal setup</div><h2>Configurações</h2></div></div>
+  <div class="card">
+    <div class="field"><label>Data da maratona</label><input type="date" id="raceDate"></div>
+    <div class="field"><label>Nome da prova (opcional)</label><input id="raceName" placeholder="Ex.: Maratona de São Paulo"></div>
+    <div class="field"><label>Meta de tempo</label><input value="04:59:00" id="goalTime" placeholder="04:59:00"></div>
+    <button class="btn primary" id="saveSettings">Salvar configurações</button>
+    <p class="hint">Ao definir a data, o app posiciona a semana 24 na semana da prova. A primeira semana começa 23 semanas antes. O calendário usa a semana de segunda a domingo.</p>
+  </div>
+  <div class="section-head"><h2>Dados e privacidade</h2></div>
+  <div class="card">
+    <p class="hint">Seus registros são sincronizados na sua conta. Você pode exportar um backup JSON. Os demais participantes do grupo podem visualizar seus resultados, mas não editar seus registros.</p>
+    <div class="actions"><button class="btn" id="backupBtn">Exportar backup JSON</button><button class="btn" id="restoreBtn">Importar backup JSON</button><button class="btn ghost" id="resetBtn">Reiniciar dados</button></div>
+  </div>
+  <div class="section-head"><h2>Sobre o Projeto Maratona PoA</h2></div><div class="card"><p class="hint">Versão 2.0 · Login individual, sincronização em nuvem e visualização compartilhada entre participantes · Funciona offline após ser instalado/carregado uma primeira vez em endereço HTTPS. Não substitui orientação de treinador ou avaliação profissional.</p></div>
+</section>
+</div>
+
+<nav class="tabs">
+ <button class="active" data-tab="dashboard"><b>⌂</b>Início</button>
+ <button data-tab="plan"><b>▦</b>Plano</button>
+ <button data-tab="history"><b>↗</b>Histórico</button>
+ <button data-tab="project"><b>◎</b>Projeto</button>
+ <button data-tab="settings"><b>⚙</b>Ajustes</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Registrar treino</h2><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<input type="file" id="fileInput" accept="application/json" hidden>
+
+<script>
+
+
+// Backend: Supabase Auth + Postgres com políticas RLS.
+const SUPABASE_URL = window.APP_CONFIG?.SUPABASE_URL || "";
+const SUPABASE_ANON_KEY = window.APP_CONFIG?.SUPABASE_ANON_KEY || "";
+const cloudReady = !!(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY);
+const sb = cloudReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let currentUser=null, currentProject=null, cloudSaveTimer=null;
+function showAuth(message=""){document.getElementById("authGate").classList.add("show");document.getElementById("authMsg").textContent=message;}
+function hideAuth(){document.getElementById("authGate").classList.remove("show");}
+function defaultState(){return {settings:{raceDate:"",raceName:"",goalTime:"04:59:00"},logs:{},strength:[]};}
+async function authenticate(mode){
+  if(!cloudReady){showAuth("Configure URL e chave pública do Supabase no arquivo config.js e execute o SQL de instalação.");return;}
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,name=document.getElementById("authName").value.trim();
+  if(!email||!password){document.getElementById("authMsg").textContent="Informe e-mail e senha.";return;}
+  document.getElementById("authMsg").textContent="Aguarde...";
+  let result;
+  if(mode==="signup") result=await sb.auth.signUp({email,password,options:{data:{full_name:name||email.split("@")[0]}}});
+  else result=await sb.auth.signInWithPassword({email,password});
+  if(result.error){document.getElementById("authMsg").textContent=result.error.message;return;}
+  if(mode==="signup"&&!result.data.session){document.getElementById("authMsg").textContent="Conta criada. Confirme o e-mail pelo link recebido e depois entre.";return;}
+  if(result.data.user) await activateUser(result.data.user);
+}
+async function activateUser(user){
+  currentUser=user; document.getElementById("userChip").textContent=user.user_metadata?.full_name||user.email;
+  hideAuth();
+  const {data,error}=await sb.from("training_data").select("payload").eq("user_id",user.id).maybeSingle();
+  if(error){showAuth("Não foi possível carregar seus dados: "+error.message);return;}
+  if(data?.payload){state={...defaultState(),...data.payload};}
+  else {
+    // Migra registros locais existentes uma única vez para a conta autenticada.
+    const local=load(); state=local;
+    const {error:upErr}=await sb.from("training_data").upsert({user_id:user.id,payload:state,display_name:user.user_metadata?.full_name||user.email},{onConflict:"user_id"});
+    if(upErr){showAuth("Falha ao migrar os registros locais: "+upErr.message);return;}
+  }
+  await loadProjectMembership(); fillSettings();render();
+}
+async function persistCloud(){
+  if(!currentUser||!sb)return;
+  const {error}=await sb.from("training_data").upsert({user_id:currentUser.id,payload:state,display_name:currentUser.user_metadata?.full_name||currentUser.email},{onConflict:"user_id"});
+  if(error) console.error("Falha na sincronização",error.message);
+}
+async function loadProjectMembership(){
+  if(!currentUser)return;
+  const {data,error}=await sb.from("project_members").select("project_id,marathon_projects(id,name,invite_code)").eq("user_id",currentUser.id).maybeSingle();
+  if(error){console.warn(error.message);return;}
+  currentProject=data?.marathon_projects||null; renderProject();
+}
+function renderProject(){
+  const setup=document.getElementById("groupSetup"),area=document.getElementById("sharedArea");
+  setup.style.display=currentProject?"none":"block";area.style.display=currentProject?"block":"none";
+  document.getElementById("groupStatus").textContent=currentProject?"Grupo conectado":"Sem grupo";
+  if(currentProject){document.getElementById("myInviteCode").textContent=currentProject.invite_code;refreshShared();}
+}
+async function createGroup(){
+  const {data,error}=await sb.rpc("create_marathon_project",{project_name:"Projeto Maratona PoA"});
+  if(error){alert("Não foi possível criar o grupo: "+error.message);return;}
+  const project=Array.isArray(data)?data[0]:data;currentProject={id:project.id,name:project.name,invite_code:project.invite_code};renderProject();
+}
+async function joinGroup(){
+  const code=document.getElementById("inviteCode").value.trim().toUpperCase();
+  if(!code){document.getElementById("inviteResult").textContent="Informe o código de convite.";return;}
+  const {data,error}=await sb.rpc("join_marathon_project",{invite_code_input:code});
+  if(error){document.getElementById("inviteResult").textContent="Não foi possível entrar: "+error.message;return;}
+  await loadProjectMembership();document.getElementById("inviteResult").textContent="Você entrou no grupo.";
+}
+async function refreshShared(){
+  if(!currentProject)return;
+  const {data,error}=await sb.rpc("get_marathon_project_results");
+  if(error){document.getElementById("membersList").innerHTML='<div class="empty">Falha ao carregar participantes: '+error.message+'</div>';return;}
+  const people=(data||[]).map(m=>({id:m.user_id,display_name:m.display_name,payload:m.payload,updated_at:m.updated_at}));
+  document.getElementById("membersList").innerHTML=people.map(person=>{
+    const pl=person.payload||{},runs=Object.values(pl.logs||{}).filter(x=>x.done),km=runs.reduce((a,x)=>a+Number(x.distance||0),0);
+    const recent=runs.filter(x=>x.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    const name=person.display_name||"Participante";
+    const runRows=Object.entries(pl.logs||{}).filter(([k,v])=>v.done).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||"")).map(([key,v])=>{const [w,i]=key.split("-").map(Number),label=PLAN[w-1]?.[i]?.[1]||"Corrida";return `<tr><td>${v.date?new Date(v.date+"T12:00:00").toLocaleDateString("pt-BR"):"—"}</td><td>${escapeHtml(label)}</td><td>${fmtKm(v.distance)} km</td><td>${escapeHtml(v.time||"—")}</td><td>${fmtPace(v.distance,durationSecs(v.time))}</td></tr>`}).join("");
+    const strengthCount=(pl.strength||[]).length;
+    return `<div class="card" style="margin:9px 0"><div class="membercard" style="margin:0;padding:0;border:0;background:none"><div><strong>${escapeHtml(name)} ${person.id===currentUser.id?'<span class="tag">VOCÊ</span>':""}</strong><span class="hint">${runs.length} corridas · ${strengthCount} sessões de força · ${recent?.date?new Date(recent.date+"T12:00:00").toLocaleDateString("pt-BR"):"Sem corrida recente"}</span></div><div class="memberstats"><strong>${fmtKm(km)} km</strong><br>total registrado</div></div><details style="margin-top:12px"><summary class="small">Ver histórico de corridas</summary><div class="tablewrap" style="margin-top:10px"><table class="table"><thead><tr><th>Data</th><th>Treino</th><th>Distância</th><th>Tempo</th><th>Ritmo</th></tr></thead><tbody>${runRows||'<tr><td colspan="5">Nenhuma corrida registrada.</td></tr>'}</tbody></table></div></details></div>`;
+  }).join("")||'<div class="empty">Ainda não há participantes.</div>';
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+const PLAN = [
+[[7,"Leve","Corrida confortável, conversa fácil."],[8,"Ritmo leve + acelerações","Inclua 4 acelerações de 20 s, sem sprint."],[14,"Longão","Ritmo confortável; foco em terminar bem."]],
+[[8,"Leve","Corrida confortável."],[8,"Ritmo moderado","Inclua 3 × 5 min moderados, com recuperação leve."],[16,"Longão","Hidrate-se e mantenha esforço fácil."]],
+[[8,"Leve","Corrida confortável."],[9,"Ritmo moderado","Inclua 3 × 1 km moderados, com trote de recuperação."],[17,"Longão","Sem acelerar no final." ]],
+[[7,"Leve","Semana de recuperação."],[8,"Leve + técnica","Drills leves e 4 acelerações curtas."],[13,"Longão reduzido","Ritmo fácil; priorize recuperação."]],
+[[8,"Leve","Corrida confortável."],[10,"Intervalado leve","Aquecimento + 3 × 1 km moderado + desaquecimento."],[18,"Longão","Pratique hidratação."]],
+[[8,"Leve","Corrida confortável."],[10,"Ritmo moderado","2 × 10 min moderados, com 4 min leves."],[19,"Longão","Esforço fácil e constante."]],
+[[9,"Leve","Corrida confortável."],[10,"Intervalado","4 × 1 km controlados, sem sprint."],[20,"Longão","Pratique alimentação durante a corrida."]],
+[[7,"Leve","Semana de recuperação."],[9,"Leve","Solte as pernas, sem intensidade."],[15,"Longão reduzido","Ritmo confortável."]],
+[[9,"Leve","Corrida confortável."],[11,"Ritmo moderado","3 × 2 km moderados, recuperação leve."],[22,"Longão","Teste gel/carboidrato e hidratação."]],
+[[9,"Leve","Corrida confortável."],[11,"Intervalado controlado","5 × 1 km moderados, com recuperação."],[24,"Longão","Não persiga ritmo; controle o esforço."]],
+[[9,"Leve","Corrida confortável."],[12,"Ritmo sustentado","6–7 km moderados dentro do treino."],[25,"Longão","Pratique estratégia de prova."]],
+[[8,"Leve","Semana de recuperação."],[10,"Ritmo leve","Pequenos estímulos moderados, sem fadiga."],[18,"Longão reduzido","Recupere bem antes do próximo ciclo."]],
+[[10,"Leve","Corrida confortável."],[12,"Ritmo de maratona","Inclua 4–5 km próximos ao ritmo-alvo, se confortável."],[26,"Longão","Nutrição a cada 30–40 min como ensaio."]],
+[[10,"Leve","Corrida confortável."],[12,"Ritmo moderado","2 × 3 km moderados, sem forçar."],[28,"Longão","Controle a intensidade desde o início."]],
+[[10,"Leve","Corrida confortável."],[12,"Ritmo de maratona","Inclua 6 km no ritmo-alvo se estiver recuperado."],[30,"Longão","Treino-chave; não faça em ritmo de prova."]],
+[[8,"Leve","Semana de recuperação."],[10,"Leve + acelerações","4 acelerações curtas e relaxadas."],[22,"Longão reduzido","Priorize recuperação."]],
+[[10,"Leve","Corrida confortável."],[12,"Ritmo de maratona","Inclua 6–8 km no ritmo-alvo, se confortável."],[30,"Longão","Ensaie roupa, tênis, alimentação e hidratação."]],
+[[10,"Leve","Corrida confortável."],[12,"Ritmo controlado","Blocos moderados; não acumule fadiga."],[32,"Longão máximo","Último grande longão; ritmo fácil e estratégia completa."]],
+[[9,"Leve","Corrida confortável."],[12,"Ritmo de maratona","Inclua até 6 km no ritmo-alvo, se recuperado."],[28,"Longão","Comece a reduzir a carga."]],
+[[8,"Leve","Corrida confortável."],[10,"Ritmo moderado","Estímulos curtos e controlados."],[24,"Longão","Sem esforço elevado."]],
+[[8,"Leve","Corrida confortável."],[10,"Ritmo de maratona","Inclua 4 km no ritmo-alvo."],[18,"Longão","Começo do polimento." ]],
+[[7,"Leve","Corrida confortável."],[8,"Leve + acelerações","4 acelerações curtas."],[14,"Longão","Ritmo fácil; foco em descansar."]],
+[[6,"Leve","Corrida fácil."],[6,"Leve + 3 acelerações","Sessão curta e relaxada."],[10,"Longão curto","Não tente compensar treinos perdidos."]],
+[[5,"Soltura","Muito leve."],[4,"Soltura","Muito leve; encerre sentindo-se bem."],[42.195,"MARATONA","Dia da prova! Comece conservador e siga seu plano de hidratação e alimentação."]]
+];
+const PHASES = [
+[1,4,"Construção da base","Consolidar rotina, correr confortável e adaptar tendões e musculatura."],
+[5,12,"Desenvolvimento de resistência","Aumentar gradualmente o volume e desenvolver resistência aeróbica."],
+[13,20,"Preparação específica","Longões, ritmo-alvo, nutrição e ensaio de estratégia de prova."],
+[21,24,"Polimento (taper)","Reduzir volume e preservar frescor para a largada."]
+];
+const DAYS=["TER","QUI","DOM"];
+const KEY="pace_marathon_v1";
+let state=defaultState();
+let selectedWeek=1, activeTab="dashboard", activeWorkout=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{settings:{raceDate:"",raceName:"",goalTime:"04:59:00"},logs:{},strength:[]}}catch(e){return {settings:{raceDate:"",raceName:"",goalTime:"04:59:00"},logs:{},strength:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function workoutId(w,d){return `${w}-${d}`}
+function weekStart(w){if(!state.settings.raceDate)return null;const race=new Date(state.settings.raceDate+"T12:00:00");const monday=new Date(race);monday.setDate(race.getDate()-((race.getDay()+6)%7));monday.setDate(monday.getDate()-(24-w)*7);return monday}
+function fmtDate(d){return d?d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):"Data a definir"}
+function dateFor(w,idx){const s=weekStart(w);if(!s)return "";let d=new Date(s);d.setDate(d.getDate()+[1,3,6][idx]);return d.toISOString().slice(0,10)}
+function fmtKm(n){return Number(n).toLocaleString("pt-BR",{maximumFractionDigits:1})}
+function durationSecs(v){if(!v)return 0;const p=v.split(":").map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:0}
+function fmtPace(km,secs){if(!km||!secs)return "—";let s=Math.round(secs/km);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}/km`}
+function totalPlanned(w){return PLAN[w-1].reduce((a,x)=>a+x[0],0)}
+function weekLogs(w){return [0,1,2].map(i=>state.logs[workoutId(w,i)]).filter(Boolean)}
+function isDone(w,i){return !!(state.logs[workoutId(w,i)]||{}).done}
+function currentWeek(){if(!state.settings.raceDate)return 1;const start=weekStart(1),now=new Date();now.setHours(12,0,0,0);let diff=Math.floor((now-start)/604800000)+1;return Math.max(1,Math.min(24,diff))}
+function phase(w){return PHASES.find(p=>w>=p[0]&&w<=p[1])}
+function getWeekVolume(w){return [0,1,2].reduce((a,i)=>{let l=state.logs[workoutId(w,i)];return a+(l&&l.done?Number(l.distance||0):0)},0)}
+function setTab(tab){activeTab=tab;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===tab));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="plan")renderPlan();if(tab==="history")renderHistory();if(tab==="settings")fillSettings();if(tab==="project")renderProject()}
+function workoutCard(w,i,compact=false){let p=PLAN[w-1][i],l=state.logs[workoutId(w,i)],done=l&&l.done,d=dateFor(w,i);let status=done?"Concluído":(w===currentWeek()&&i===0&&!weekLogs(w).length)?"Próximo":"Pendente";return `<div class="workout" data-workout="${w}-${i}"><div class="day">${DAYS[i]}<b>${p[0]===42.195?"42K":fmtKm(p[0])}</b></div><div><h3>${p[1]}</h3><p>${d?fmtDate(new Date(d+"T12:00:00"))+" · ":""}${p[2]}</p></div><span class="status ${done?"done":status==="Próximo"?"next":""}">${done?"✓ "+status:status}</span></div>`}
+function renderDashboard(){let w=currentWeek(),p=PLAN[w-1],planned=totalPlanned(w),done=weekLogs(w).reduce((a,l)=>a+Number(l.distance||0),0),count=weekLogs(w).filter(x=>x.done).length;document.getElementById("heroWeek").textContent=String(w).padStart(2,"0")+"/24";document.getElementById("heroVolume").textContent=fmtKm(done)+" km";document.getElementById("weekLabel").textContent="Semana "+w;document.getElementById("plannedKm").textContent=fmtKm(planned)+" km";document.getElementById("doneKm").textContent=fmtKm(done)+" km";document.getElementById("doneCount").textContent=count+"/3";let all=Object.values(state.logs).filter(x=>x.done).length;document.getElementById("heroProgress").style.width=(all/72*100)+"%";document.getElementById("progressLabel").textContent=all+" de 72 sessões registradas · "+Math.round(all/72*100)+"%";document.getElementById("dashWorkouts").innerHTML=p.map((_,i)=>workoutCard(w,i,true)).join("");let upcoming=PLAN.slice(w-1).findIndex(x=>x[2][0]>0);let nw=Math.min(24,w+Math.max(0,upcoming));document.getElementById("nextLong").textContent=fmtKm(PLAN[nw-1][2][0])+" km";document.getElementById("nextLongText").textContent="Semana "+nw+" · "+PLAN[nw-1][2][1];document.getElementById("consistency").innerHTML=Array.from({length:6},(_,j)=>{let ww=Math.max(1,w-5+j),v=getWeekVolume(ww),pl=totalPlanned(ww);return `<div class="barrow"><span>S${ww}</span><div class="bar"><i style="width:${Math.min(100,v/Math.max(pl,1)*100)}%"></i></div><b>${fmtKm(v)} km</b></div>`}).join("");let race=state.settings.raceDate?new Date(state.settings.raceDate+"T12:00:00").toLocaleDateString("pt-BR"):"Defina a data da prova";document.getElementById("raceLine").textContent=(state.settings.raceName?state.settings.raceName+" · ":"")+race+" · Meta: "+state.settings.goalTime+" (sub 5h)"}
+function renderPlan(){document.getElementById("weekStrip").innerHTML=PLAN.map((_,i)=>`<button class="week-pill ${selectedWeek===i+1?"active":""}" data-week="${i+1}">S${String(i+1).padStart(2,"0")}</button>`).join("");let p=phase(selectedWeek);document.getElementById("phaseName").textContent=p[2];document.getElementById("phaseHint").textContent=p[3];document.getElementById("weekTotal").textContent=fmtKm(totalPlanned(selectedWeek))+" km";document.getElementById("planWorkouts").innerHTML=PLAN[selectedWeek-1].map((_,i)=>workoutCard(selectedWeek,i)).join("")}
+function renderHistory(){let entries=Object.entries(state.logs).filter(([k,v])=>v.done).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));let km=entries.reduce((a,[k,v])=>a+Number(v.distance||0),0),secs=entries.reduce((a,[k,v])=>a+durationSecs(v.time),0);document.getElementById("totalKm").textContent=fmtKm(km);document.getElementById("totalRuns").textContent=entries.length;document.getElementById("avgPace").textContent=fmtPace(km,secs);let w=currentWeek();document.getElementById("historyBars").innerHTML=Array.from({length:8},(_,j)=>{let ww=Math.max(1,w-7+j),v=getWeekVolume(ww);return `<div class="barrow"><span>S${ww}</span><div class="bar"><i style="width:${Math.min(100,v/35*100)}%"></i></div><b>${fmtKm(v)} km</b></div>`}).join("");document.getElementById("historyRows").innerHTML=entries.length?entries.map(([k,v])=>{let [ww,ii]=k.split("-").map(Number);return `<tr><td>${v.date?new Date(v.date+"T12:00:00").toLocaleDateString("pt-BR"):"Semana "+ww}</td><td>${PLAN[ww-1][ii][1]}</td><td>${fmtKm(v.distance)} km</td><td>${v.time||"—"}</td><td>${fmtPace(v.distance,durationSecs(v.time))}</td></tr>`}).join(""):`<tr><td colspan="5" class="muted">Nenhuma corrida registrada ainda.</td></tr>`;document.getElementById("strengthList").innerHTML=state.strength.length?state.strength.slice().reverse().map(x=>`<div class="workout"><div class="day">FORÇA</div><div><h3>${x.type}</h3><p>${x.date} · ${x.notes||"Sem observações"}</p></div><span class="status done">Registrado</span></div>`).join(""):`<div class="empty">Registre suas sessões de musculação para acompanhar a consistência.</div>`}
+function fillSettings(){document.getElementById("raceDate").value=state.settings.raceDate||"";document.getElementById("raceName").value=state.settings.raceName||"";document.getElementById("goalTime").value=state.settings.goalTime||"04:59:00"}
+function render(){renderDashboard();if(activeTab==="plan")renderPlan();if(activeTab==="history")renderHistory()}
+function openWorkout(w,i){activeWorkout={w,i};let p=PLAN[w-1][i],l=state.logs[workoutId(w,i)]||{};document.getElementById("modalTitle").textContent=`Semana ${w} · ${p[1]}`;document.getElementById("modalBody").innerHTML=`<p class="hint">Planejado: ${fmtKm(p[0])} km · ${p[2]}</p><div class="formgrid"><div class="field"><label>Distância realizada (km)</label><input id="fDistance" type="number" step="0.01" min="0" value="${l.distance??p[0]}"></div><div class="field"><label>Tempo total (hh:mm:ss)</label><input id="fTime" placeholder="01:15:00" value="${l.time||""}"></div><div class="field"><label>Frequência cardíaca média (bpm)</label><input id="fHr" type="number" min="0" value="${l.hr||""}"></div><div class="field"><label>Esforço percebido (1–10)</label><select id="fRpe">${Array.from({length:10},(_,n)=>`<option value="${n+1}" ${String(l.rpe||5)===String(n+1)?"selected":""}>${n+1}</option>`).join("")}</select></div></div><div class="field"><label>Data do treino</label><input id="fDate" type="date" value="${l.date||dateFor(w,i)}"></div><div class="field"><label>Observações</label><textarea id="fNotes" placeholder="Como se sentiu? Clima, hidratação, dores...">${l.notes||""}</textarea></div><div class="actions"><button class="btn primary" id="saveWorkout">Salvar registro</button><button class="btn" id="markDone">Marcar concluído</button>${l.done?'<button class="btn ghost" id="undoDone">Desmarcar</button>':""}<button class="btn ghost" id="deleteLog">Limpar registro</button></div>`;document.getElementById("modal").classList.add("open");document.getElementById("saveWorkout").onclick=()=>saveWorkout(false);document.getElementById("markDone").onclick=()=>saveWorkout(true);if(l.done)document.getElementById("undoDone").onclick=()=>{let k=workoutId(w,i);state.logs[k].done=false;save();closeModal()};document.getElementById("deleteLog").onclick=()=>{delete state.logs[workoutId(w,i)];save();closeModal()}}
+function saveWorkout(done){let {w,i}=activeWorkout,k=workoutId(w,i);state.logs[k]={distance:Number(document.getElementById("fDistance").value||0),time:document.getElementById("fTime").value,hr:document.getElementById("fHr").value,rpe:document.getElementById("fRpe").value,date:document.getElementById("fDate").value,notes:document.getElementById("fNotes").value,done:done||!!(state.logs[k]&&state.logs[k].done)};save();closeModal()}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pace-marathon-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(file){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.logs)throw Error();state=x;save();alert("Backup importado.")}catch(e){alert("Arquivo inválido.")}};r.readAsText(file)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>setTab(b.dataset.goto));document.getElementById("settingsBtn").onclick=()=>setTab("settings");document.getElementById("closeModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.getElementById("weekStrip").onclick=e=>{let b=e.target.closest("[data-week]");if(b){selectedWeek=Number(b.dataset.week);renderPlan()}};document.addEventListener("click",e=>{let c=e.target.closest("[data-workout]");if(c){let [w,i]=c.dataset.workout.split("-").map(Number);openWorkout(w,i)}});
+document.getElementById("saveSettings").onclick=()=>{state.settings={raceDate:document.getElementById("raceDate").value,raceName:document.getElementById("raceName").value,goalTime:document.getElementById("goalTime").value||"04:59:00"};save();alert("Configurações salvas.")};
+document.getElementById("exportBtn").onclick=exportData;document.getElementById("backupBtn").onclick=exportData;document.getElementById("restoreBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("importBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("fileInput").onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=""};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Apagar todos os registros deste dispositivo? Exporte um backup antes, se necessário.")){state={settings:{raceDate:"",raceName:"",goalTime:"04:59:00"},logs:{},strength:[]};save();fillSettings()}};
+document.getElementById("addStrength").onclick=()=>{document.getElementById("modalTitle").textContent="Registrar musculação";document.getElementById("modalBody").innerHTML=`<div class="field"><label>Tipo de sessão</label><select id="sType"><option>Força — membros inferiores</option><option>Força — membros superiores</option><option>Core e estabilidade</option><option>Mobilidade / recuperação</option><option>Treino geral</option></select></div><div class="field"><label>Data</label><input id="sDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Observações</label><textarea id="sNotes"></textarea></div><div class="actions"><button class="btn primary" id="sSave">Salvar sessão</button></div>`;document.getElementById("modal").classList.add("open");document.getElementById("sSave").onclick=()=>{state.strength.push({type:document.getElementById("sType").value,date:document.getElementById("sDate").value,notes:document.getElementById("sNotes").value});save();closeModal()}};
+document.getElementById("settingsBtn").title="Configurações";document.getElementById("settingsBtn").onclick=()=>setTab("settings");
+fillSettings();render();
+document.getElementById("loginBtn").onclick=()=>authenticate("login");
+document.getElementById("signupBtn").onclick=()=>authenticate("signup");
+document.getElementById("createGroupBtn").onclick=createGroup;
+document.getElementById("joinGroupBtn").onclick=joinGroup;
+document.getElementById("refreshSharedBtn").onclick=refreshShared;
+document.getElementById("copyInviteBtn").onclick=()=>navigator.clipboard?.writeText(currentProject?.invite_code||"");
+document.getElementById("signOutBtn").onclick=async()=>{await sb?.auth.signOut();currentUser=null;currentProject=null;showAuth("Você saiu da sua conta.")};
+if(!cloudReady){showAuth("Antes de usar o login, configure o Supabase seguindo o arquivo LEIA-ME.");}
+else {sb.auth.getSession().then(({data})=>{if(data.session)activateUser(data.session.user);else showAuth()});sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session&&!currentUser)activateUser(session.user);if(event==="SIGNED_OUT"){currentUser=null;showAuth()}});}
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
