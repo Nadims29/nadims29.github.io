@@ -1,22 +1,23 @@
-PROJETO MARATONA PoA — VERSÃO 2.3
+PROJETO MARATONA PoA — VERSÃO 2.4
 
-Esta versão aproxima o aplicativo da referência visual enviada:
-- Banner horizontal com a foto real de Franklin e Amanda.
-- Marca textual e detalhes discretos de coração dentro da área clara do banner.
-- Cartão da prova e contagem regressiva sobre a foto.
-- Indicadores compactos em três cartões.
-- Resumo semanal horizontal.
-- Gráficos e quilometragem do casal em duas colunas, inclusive no celular.
-- Próximos treinos compactos.
+Esta versão foi refinada para se aproximar da referência visual aprovada:
+- Foto em banner horizontal com marca ilustrada integrada à área clara da imagem.
+- Linha decorativa e corações discretos.
+- Cartão da Maratona e contagem regressiva sobre a fotografia, com ilustração de ponte.
+- Indicadores com proporções, ícones e tipografia mais próximos da referência.
+- Cabeçalho “Semana atual” incorporado ao painel semanal.
+- Gráficos lado a lado, com mais altura, escala e acabamento.
+- Cartão de quilometragem do casal com barras individuais.
+- Navegação inferior com item selecionado em formato de cápsula.
 
-Data da prova: 06/06/2027 — Maratona de Porto Alegre.
+Data da prova: 06/06/2027.
 
-A integração Supabase, logins individuais, planejamento, registros e compartilhamento foram preservados.
+Mantém Supabase, autenticação, planos e registros individuais, compartilhamento do grupo.
 
 PUBLICAÇÃO
 1. Extraia o ZIP.
-2. Envie todos os 9 arquivos para a raiz do repositório GitHub Pages, substituindo os anteriores.
+2. Envie todos os arquivos para a raiz do repositório GitHub Pages, substituindo os anteriores.
 3. Faça commit na branch main.
-4. Aguarde o deploy. O cache foi atualizado para a versão 2.3.
+4. Aguarde o deploy. O cache do aplicativo foi atualizado para v2.4.
 
-Não é necessário executar SQL novamente nem alterar a configuração do Supabase.
+Não execute o SQL novamente e não altere o projeto Supabase.
