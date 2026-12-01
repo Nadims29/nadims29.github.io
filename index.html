@@ -353,27 +353,6 @@ body{background:var(--cream);color:var(--ink)}
 </style>
 
 <style>
-/* v2.5 — alinhamento fino da marca, ornamentos e controles do banner */
-.hero-brand{gap:6px}
-.hero-brand-copy strong{line-height:.99}
-.hero-brand-copy span{margin-top:3px}
-.hero-heart-one{left:34px;top:-25px;font-size:34px;opacity:.82}
-.hero-heart-two{left:225px;right:auto;top:75px;font-size:35px;opacity:.78}
-.hero-swoosh{left:-12px;top:82px;width:94%;height:48px}
-.hero-swoosh path{stroke-width:2}
-.top{top:14px;right:16px}
-.top-actions{display:flex;align-items:center;gap:10px}
-.top-actions .iconbtn{box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0!important;margin:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;line-height:1;font-size:18px;flex:0 0 44px}
-@media(max-width:650px){
- .hero-brand{left:15px;top:42px;gap:4px}
- .hero-brand-copy span{margin-top:2px}
- .hero-heart-one{left:28px;top:-21px;font-size:30px}
- .hero-heart-two{left:205px;top:69px;font-size:31px}
- .hero-swoosh{left:-11px;top:75px;width:96%;height:42px}
- .top{top:10px;right:11px}
- .top-actions{gap:7px}
- .top-actions .iconbtn{width:38px;height:38px;min-width:38px;flex-basis:38px;font-size:16px}
-}
 </style>
 </head>
 <body>
@@ -391,7 +370,7 @@ body{background:var(--cream);color:var(--ink)}
 <div class="wrap">
 <header class="top">
   <div class="brand project-wordmark" aria-hidden="true"></div>
-  <div class="top-actions"><span class="userchip" id="userChip"></span><button class="iconbtn" id="signOutBtn" title="Sair">⇥</button><button class="iconbtn" id="exportBtn" title="Exportar dados">↥</button><button class="iconbtn" id="settingsBtn" title="Configurações">⚙</button></div>
+  <div class="top-actions"><span class="userchip" id="userChip"></span><button class="iconbtn" id="signOutBtn" title="Sair da conta" aria-label="Sair da conta"><span class="action-symbol" aria-hidden="true">↪</span><span class="action-label">Sair</span></button><button class="iconbtn" id="exportBtn" title="Exportar backup" aria-label="Exportar backup"><span class="action-symbol" aria-hidden="true">⇩</span><span class="action-label">Backup</span></button><button class="iconbtn" id="settingsBtn" title="Configurações" aria-label="Configurações"><span class="action-symbol" aria-hidden="true">⚙</span><span class="action-label">Ajustes</span></button></div>
 </header>
 
 <section id="dashboard" class="view active">
@@ -728,3 +707,42 @@ else {sb.auth.getSession().then(({data})=>{if(data.session)activateUser(data.ses
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script>
 </body></html>
+<style>
+/* v2.6 — controles autoexplicativos e fotografia com enquadramento mais aberto */
+.top{top:12px!important;right:14px!important;z-index:10}
+.top-actions{display:flex!important;align-items:center!important;gap:8px!important}
+.top-actions .iconbtn{
+  width:64px!important;height:54px!important;min-width:64px!important;flex:0 0 64px!important;
+  padding:5px 4px!important;border-radius:16px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+  background:#fffdf2ed!important;border:1px solid #fff!important;color:#4e693e!important;
+  box-shadow:0 3px 10px #3c321a20!important;line-height:1!important;
+}
+.action-symbol{font-size:20px;line-height:1}
+.action-label{font-size:9px;font-weight:800;letter-spacing:.01em;line-height:1.1}
+.photo-hero{height:auto!important;aspect-ratio:2.05/1!important;min-height:0!important;position:relative}
+.couple-photo{width:100%;height:100%;object-fit:contain!important;object-position:center center!important;background:#f8f4e9}
+.photo-overlay{background:linear-gradient(90deg,#f8f4e9c9 0%,#f8f4e965 19%,transparent 43%)!important}
+.hero-brand{left:24px!important;top:42px!important;width:43%!important;max-width:310px!important;gap:6px!important}
+.hero-brand-copy strong{line-height:1.02!important}
+.hero-brand-copy span{margin-top:3px!important}
+.hero-heart-one{left:118px!important;top:2px!important;font-size:30px!important}
+.hero-heart-two{left:310px!important;right:auto!important;top:142px!important;font-size:27px!important}
+.hero-swoosh{left:0!important;top:178px!important;width:48%!important;height:36px!important}
+@media(max-width:650px){
+ .top{top:9px!important;right:9px!important}
+ .top-actions{gap:5px!important}
+ .top-actions .iconbtn{width:52px!important;height:46px!important;min-width:52px!important;flex-basis:52px!important;border-radius:14px!important}
+ .action-symbol{font-size:17px}
+ .action-label{font-size:8px}
+ .photo-hero{aspect-ratio:1.85/1!important;height:auto!important;border-radius:0 0 18px 18px!important;margin-bottom:8px!important}
+ .hero-brand{left:12px!important;top:34px!important;width:48%!important;gap:4px!important}
+ .hero-runner{width:37px!important;height:44px!important;flex-basis:37px!important}
+ .hero-brand-copy strong{font-size:clamp(17px,4.1vw,23px)!important}
+ .hero-brand-copy span{font-size:8px!important;margin-top:3px!important}
+ .hero-heart-one{left:90px!important;top:0!important;font-size:25px!important}
+ .hero-heart-two{left:205px!important;top:113px!important;font-size:22px!important}
+ .hero-swoosh{left:0!important;top:145px!important;width:55%!important;height:28px!important}
+ .race-count-card{width:46%!important;left:9px!important;bottom:8px!important}
+}
+</style>
