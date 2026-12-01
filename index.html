@@ -708,41 +708,41 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigato
 </script>
 </body></html>
 <style>
-/* v2.6 — controles autoexplicativos e fotografia com enquadramento mais aberto */
+/* v2.7 — banner mais alto, botões compactos e marca mais próxima */
 .top{top:12px!important;right:14px!important;z-index:10}
 .top-actions{display:flex!important;align-items:center!important;gap:8px!important}
 .top-actions .iconbtn{
-  width:64px!important;height:54px!important;min-width:64px!important;flex:0 0 64px!important;
-  padding:5px 4px!important;border-radius:16px!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+  width:48px!important;height:48px!important;min-width:48px!important;flex:0 0 48px!important;
+  padding:0!important;border-radius:50%!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
   background:#fffdf2ed!important;border:1px solid #fff!important;color:#4e693e!important;
-  box-shadow:0 3px 10px #3c321a20!important;line-height:1!important;
+  box-shadow:0 3px 10px #3c321a20!important;line-height:1!important;font-size:21px!important;
 }
-.action-symbol{font-size:20px;line-height:1}
-.action-label{font-size:9px;font-weight:800;letter-spacing:.01em;line-height:1.1}
-.photo-hero{height:auto!important;aspect-ratio:2.05/1!important;min-height:0!important;position:relative}
-.couple-photo{width:100%;height:100%;object-fit:contain!important;object-position:center center!important;background:#f8f4e9}
+.action-symbol{font-size:21px!important;line-height:1!important}
+.action-label{display:none!important}
+.photo-hero{height:auto!important;aspect-ratio:1.72/1!important;min-height:0!important;position:relative;background:#f8f4e9 url('./couple-photo.jpg') center/cover no-repeat}
+.couple-photo{width:100%;height:100%;object-fit:contain!important;object-position:center center!important;background:transparent}
 .photo-overlay{background:linear-gradient(90deg,#f8f4e9c9 0%,#f8f4e965 19%,transparent 43%)!important}
-.hero-brand{left:24px!important;top:42px!important;width:43%!important;max-width:310px!important;gap:6px!important}
+.hero-brand{left:24px!important;top:34px!important;width:43%!important;max-width:310px!important;gap:6px!important}
 .hero-brand-copy strong{line-height:1.02!important}
-.hero-brand-copy span{margin-top:3px!important}
-.hero-heart-one{left:118px!important;top:2px!important;font-size:30px!important}
-.hero-heart-two{left:310px!important;right:auto!important;top:142px!important;font-size:27px!important}
-.hero-swoosh{left:0!important;top:178px!important;width:48%!important;height:36px!important}
+.hero-brand-copy span{margin-top:0!important}
+.hero-heart-one{left:118px!important;top:-4px!important;font-size:28px!important}
+.hero-heart-two{left:310px!important;right:auto!important;top:128px!important;font-size:25px!important}
+.hero-swoosh{left:0!important;top:164px!important;width:48%!important;height:34px!important}
 @media(max-width:650px){
  .top{top:9px!important;right:9px!important}
- .top-actions{gap:5px!important}
- .top-actions .iconbtn{width:52px!important;height:46px!important;min-width:52px!important;flex-basis:52px!important;border-radius:14px!important}
- .action-symbol{font-size:17px}
- .action-label{font-size:8px}
- .photo-hero{aspect-ratio:1.85/1!important;height:auto!important;border-radius:0 0 18px 18px!important;margin-bottom:8px!important}
- .hero-brand{left:12px!important;top:34px!important;width:48%!important;gap:4px!important}
+ .top-actions{gap:6px!important}
+ .top-actions .iconbtn{width:39px!important;height:39px!important;min-width:39px!important;flex-basis:39px!important;font-size:18px!important}
+ .action-symbol{font-size:18px!important}
+ .photo-hero{aspect-ratio:1.62/1!important;height:auto!important;border-radius:0 0 18px 18px!important;margin-bottom:8px!important}
+ .couple-photo{object-position:center 43%!important}
+ .hero-brand{left:12px!important;top:29px!important;width:48%!important;gap:4px!important}
  .hero-runner{width:37px!important;height:44px!important;flex-basis:37px!important}
- .hero-brand-copy strong{font-size:clamp(17px,4.1vw,23px)!important}
- .hero-brand-copy span{font-size:8px!important;margin-top:3px!important}
- .hero-heart-one{left:90px!important;top:0!important;font-size:25px!important}
- .hero-heart-two{left:205px!important;top:113px!important;font-size:22px!important}
- .hero-swoosh{left:0!important;top:145px!important;width:55%!important;height:28px!important}
+ .hero-brand-copy strong{font-size:clamp(17px,4.1vw,23px)!important;line-height:1.0!important}
+ .hero-brand-copy span{font-size:8px!important;margin-top:0!important}
+ .hero-heart-one{left:90px!important;top:-5px!important;font-size:23px!important}
+ .hero-heart-two{left:205px!important;top:102px!important;font-size:21px!important}
+ .hero-swoosh{left:0!important;top:132px!important;width:55%!important;height:26px!important}
  .race-count-card{width:46%!important;left:9px!important;bottom:8px!important}
 }
 </style>
