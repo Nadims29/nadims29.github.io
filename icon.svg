@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<rect width="128" height="128" rx="30" fill="#101820"/>
-<rect x="10" y="10" width="108" height="108" rx="25" fill="#c7f36b"/>
-<text x="64" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="#101820">PM</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="32" fill="#F5F1E9"/><circle cx="64" cy="64" r="52" fill="#82966B"/><path d="M62 91c-5-4-34-25-34-43 0-13 16-19 27-7l7 8 7-8c11-12 27-6 27 7 0 18-29 39-34 43Z" fill="none" stroke="#FFFDF9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 60l10 10 25-27" fill="none" stroke="#F1B0A2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>

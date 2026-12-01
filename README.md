@@ -1,9 +1,9 @@
-# Projeto Maratona PoA
+# Projeto Maratona PoA — versão 2.1
 
-Aplicativo PWA para acompanhar a preparação para a maratona de Franklin e Amanda.
+Aplicativo PWA de preparação para a Maratona de Porto Alegre em 06/06/2027, para Franklin e Amanda.
 
-Abra `index.html` em um navegador para testar os recursos básicos. Para instalar como aplicativo no Android, publique os arquivos em um endereço HTTPS e abra-o no Chrome; use o menu do navegador e escolha instalar/adicionar à tela inicial.
+A versão 2.1 traz identidade visual clara em off-white, verde-sálvia e coral, foto do casal no cabeçalho, detalhes discretos de coração e painel com métricas individuais e conjuntas.
 
-Os registros ficam no armazenamento local do navegador/dispositivo. Use Exportar backup JSON para guardar uma cópia e Importar backup para restaurá-la em outro navegador. A sincronização entre pessoas/dispositivos ainda não está implementada.
+Mantém login individual, Supabase, planejamentos separados, registro de corridas e musculação e visualização compartilhada dos resultados.
 
-A data da prova deve ser preenchida em Ajustes. O plano é uma estrutura inicial e precisa ser adaptado à resposta individual ao treinamento. Não é uma prescrição médica ou substituto de orientação profissional.
+Para publicar, substitua os arquivos na raiz do repositório GitHub Pages, incluindo `couple-photo.jpg`, e aguarde o deploy.

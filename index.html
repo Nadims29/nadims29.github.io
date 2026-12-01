@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101820">
-<meta name="description" content="Painel pessoal de preparação para maratona.">
+<meta name="theme-color" content="#F5F1E9">
+<meta name="description" content="Projeto de preparação para a Maratona de Porto Alegre de Franklin e Amanda.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Projeto Maratona PoA</title>
@@ -15,6 +15,51 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3542 0,transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding-bottom:88px}
 button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.12em}.logo{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#101820;display:grid;place-items:center;font-weight:1000;font-size:20px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.18em;margin-top:2px}.top-actions{display:flex;gap:8px}.iconbtn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 12px}.btn.primary{background:var(--lime);color:#111a20;border-color:var(--lime);font-weight:800}.btn.ghost{background:transparent}.hero{background:linear-gradient(120deg,#1a303b,#13202a 65%);border:1px solid #314550;border-radius:24px;padding:22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #49616a;border-radius:50%;right:-55px;top:-90px;box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff04}.eyebrow{color:var(--lime);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(29px,6vw,48px);line-height:1;margin:10px 0 8px;letter-spacing:-.04em}.sub{color:#a8bac5;font-size:13px}.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;max-width:580px}.metric span{display:block;color:#93a7b3;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}.progress{height:7px;background:#30424b;border-radius:20px;overflow:hidden;margin-top:15px;max-width:580px}.progress i{display:block;height:100%;background:var(--lime);width:0;border-radius:20px;transition:width .2s}.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 12px;gap:12px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.02em}.muted{color:var(--muted)}.small{font-size:12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.card .label{color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.card .value{font-size:25px;font-weight:850;margin-top:5px;font-variant-numeric:tabular-nums}.week-strip{display:flex;gap:7px;overflow:auto;padding:2px 0 8px}.week-pill{flex:0 0 auto;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--panel);color:var(--muted);min-width:58px}.week-pill.active{background:var(--lime);border-color:var(--lime);color:#101820;font-weight:900}.workouts{display:grid;gap:10px}.workout{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:16px}.day{background:#22323e;border-radius:12px;padding:8px 3px;text-align:center;font-size:10px;color:var(--muted);font-weight:800}.day b{display:block;font-size:16px;color:var(--text)}.workout h3{font-size:14px;margin:0 0 4px}.workout p{font-size:12px;color:var(--muted);margin:0}.status{font-size:10px;border-radius:30px;padding:6px 9px;background:#25333b;color:#aebdc5;white-space:nowrap}.status.done{background:#263c24;color:var(--lime)}.status.next{background:#203d42;color:var(--cyan)}.tabs{position:fixed;bottom:0;left:0;right:0;background:#101820ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.tabs button{background:none;border:0;color:var(--muted);padding:7px 18px;font-size:11px;display:grid;gap:4px;justify-items:center}.tabs button b{font-size:19px;font-weight:500}.tabs button.active{color:var(--lime)}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select,.field input,.field select,.field textarea{background:#0e171e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;outline:none}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted);font-weight:700}.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.table tr:last-child td{border-bottom:0}.tag{color:var(--lime);font-size:10px;font-weight:800}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:end;justify-content:center;z-index:10;padding:12px}.modal.open{display:flex}.sheet{width:min(620px,100%);max-height:90vh;overflow:auto;background:#14212b;border:1px solid #334754;border-radius:22px;padding:20px;box-shadow:0 20px 70px #0009}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheet h2{font-size:19px;margin:0}.close{background:none;border:0;color:var(--muted);font-size:24px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hint{color:var(--muted);font-size:11px;line-height:1.5}.barrow{display:flex;align-items:center;gap:10px;margin:12px 0}.barrow span{width:35px;color:var(--muted);font-size:11px}.bar{height:8px;background:#263741;border-radius:9px;flex:1;overflow:hidden}.bar i{display:block;height:100%;background:var(--cyan);border-radius:9px}.barrow b{width:45px;text-align:right;font-size:11px}.settingsrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}@media(max-width:650px){.wrap{padding:14px 13px 25px}.cards{grid-template-columns:1fr 1fr}.cards .card:last-child{grid-column:span 2}.hero{padding:19px}.workout{grid-template-columns:48px 1fr}.workout .status{grid-column:2;justify-self:start}.formgrid{grid-template-columns:1fr 1fr}.tabs button{padding:7px 13px}}@media(min-width:800px){.modal{align-items:center}.hero{padding:28px}.main-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.main-grid .section-head{margin-top:0}}
 #authGate{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}#authGate.show{display:flex}.authbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}.authbox h1{font-size:25px;margin:0 0 8px}.authbox .field input{width:100%}.authmsg{min-height:20px;color:var(--orange);font-size:12px}.userchip{font-size:10px;color:var(--lime);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.membercard{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--panel2)}.membercard strong{display:block}.memberstats{font-size:11px;color:var(--muted);text-align:right}@media(max-width:650px){.top-actions{gap:5px}.userchip{display:none}}
+</style>
+
+<style>
+:root{color-scheme:light;--bg:#f5f1e9;--panel:#fffdf9;--panel2:#f2eee6;--line:#e8e0d5;--muted:#817d76;--text:#242b22;--lime:#81966a;--cyan:#6d9eaa;--orange:#e58b78;--red:#d98278;--radius:22px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{background:linear-gradient(180deg,#f4f0e8 0%,#fbf9f5 45%,#f4f0e8 100%);color:var(--text);padding-bottom:92px}
+.wrap{max-width:1100px;padding:14px 14px 28px}.top{margin:2px 0 14px}.brand{letter-spacing:.04em;color:#34452e}.logo{background:#82966b;color:white;border-radius:50%;width:42px;height:42px}.brand small{color:#a36f65}.iconbtn,.btn{background:#fffdf9;color:#35402f;border-color:#e5ddd1;border-radius:14px}.btn.primary{background:#82966b;border-color:#82966b;color:white}.btn.ghost{background:transparent}
+.photo-hero{height:350px;position:relative;border-radius:26px;overflow:hidden;background:#d9d5ca;box-shadow:0 12px 28px #66523a1c;margin-bottom:14px}
+.couple-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 27%}
+.photo-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#f8f4ecf2 0%,#f8f4ecb8 34%,#f8f4ec12 72%),linear-gradient(0deg,#1c241d70 0%,transparent 48%)}
+.photo-brand{position:absolute;left:20px;top:20px;display:flex;gap:10px;align-items:center;color:#31452b}
+.brand-mark{font-size:20px;font-weight:950;letter-spacing:-.08em;position:relative}.brand-mark span{color:#e58b78;font-size:24px;position:absolute;top:-14px;right:-13px}
+.photo-title{font-size:23px;font-weight:850;line-height:1.02;letter-spacing:-.04em}.photo-subtitle{font-size:10px;letter-spacing:.13em;font-weight:850;margin-top:7px;color:#9b6d62}.photo-subtitle span{color:#e58b78;font-size:14px}
+.photo-bell{position:absolute;right:14px;top:14px;border:0;border-radius:50%;width:42px;height:42px;background:#fffdf0e8;color:#526c42;font-size:18px;box-shadow:0 4px 15px #0001}
+.race-count-card{position:absolute;left:16px;bottom:16px;width:min(64%,360px);padding:13px 15px 12px;background:#fffdf0e8;border:1px solid #fff;border-radius:20px;box-shadow:0 6px 20px #4c38201c;backdrop-filter:blur(12px)}
+.race-name{display:flex;align-items:center;gap:9px}.race-calendar{font-size:24px;color:#688451}.race-name strong,.race-name small{display:block}.race-name strong{font-size:13px}.race-name small{font-size:11px;color:#77736b;margin-top:2px}.countdown{font-size:35px;font-weight:900;letter-spacing:-.05em;color:#344b2c;margin-top:7px}.bridge-mark{position:absolute;right:14px;bottom:10px;color:#d88b7d;font-size:25px;opacity:.8}
+.goal-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.goal-card{min-width:0;display:flex;gap:9px;align-items:flex-start;padding:14px 11px;border-radius:20px;border:1px solid #fff;box-shadow:0 4px 13px #56432b12;background:#fffdf9}
+.goal-green{background:#f0f2e6}.goal-neutral{background:#fffdf9}.goal-coral{background:#fae9e3}
+.goal-icon{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#82966b;color:white;font-size:19px}
+.goal-coral .goal-icon{background:#e58b78}.goal-card .label{display:block;font-size:10px;color:#77766e;line-height:1.25}.goal-card strong{display:block;font-size:clamp(16px,4vw,22px);letter-spacing:-.04em;white-space:nowrap;margin:4px 0}.goal-card small{font-size:9px;color:#77736b;display:block;line-height:1.3}.mini-progress{height:5px;background:#e7e1d7;border-radius:10px;margin-top:6px;overflow:hidden}.mini-progress i{display:block;height:100%;width:0;background:#82966b;border-radius:10px}
+.section-head{margin:21px 2px 10px;align-items:center}.section-head h2{font-size:18px;color:#303a2c}.section-head>div{display:grid;gap:2px}.planned-chip{font-size:11px;padding:8px 11px;border-radius:30px;background:#edf0df;color:#47583b}.planned-chip b{font-size:12px}
+.weekly-card{display:grid;grid-template-columns:1fr 1fr 1.2fr .8fr;gap:8px;align-items:center;background:#fffdf9;border:1px solid #fff;border-radius:22px;padding:16px 12px;box-shadow:0 4px 14px #56432b10}
+.weekly-ring{width:92px;height:92px;border-radius:50%;border:8px solid #e7e1d8;display:grid;place-items:center;margin:auto;text-align:center}.weekly-ring strong{display:block;font-size:18px}.weekly-ring span{display:block;font-size:10px;color:#77736b}.weekly-stat{border-left:1px solid #e8e0d5;padding-left:9px;min-width:0}.weekly-stat span{font-size:9px;color:#77736b;display:block;min-height:25px}.weekly-stat strong{font-size:17px;white-space:nowrap}.weekly-stat small{font-size:10px;color:#77736b;font-weight:500}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.data-card{background:#fffdf9;border:1px solid #fff;border-radius:22px;padding:14px;box-shadow:0 4px 14px #56432b10;min-width:0}
+.card-heading{display:flex;align-items:center;gap:7px;margin-bottom:12px}.card-heading h3{font-size:13px;margin:0;white-space:nowrap}.card-heading small{font-size:9px;color:#89847c}.chart-icon{color:#77915d;font-size:18px}.heart-icon{color:#e58b78;font-size:23px}
+.volume-chart{height:140px;display:flex;align-items:end;justify-content:space-around;gap:5px;border-bottom:1px solid #e9e2d8;padding:4px 0 0}
+.volume-col{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px;min-width:0}.volume-value{font-size:8px;color:#817d76;min-height:10px}.volume-track{height:90px;width:72%;display:flex;align-items:end;background:#f1eee8;border-radius:7px 7px 2px 2px;overflow:hidden}.volume-track i{display:block;width:100%;background:linear-gradient(180deg,#a8bb8d,#82966b);border-radius:7px 7px 0 0}.volume-col span{font-size:9px;color:#817d76}
+.runner-line{display:flex;align-items:center;gap:7px;margin:12px 0}.runner-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:800;font-size:13px}.runner-avatar.franklin{background:#82966b}.runner-avatar.amanda{background:#e58b78}.runner-info{flex:1;min-width:0}.runner-info strong{font-size:11px}.runner-line>b{font-size:11px;white-space:nowrap}.runner-bar{height:6px;border-radius:9px;background:#eee8df;margin-top:5px;overflow:hidden}.runner-bar i{display:block;height:100%;width:0;background:#82966b;border-radius:9px}.runner-line:nth-of-type(3) .runner-bar i{background:#e58b78}.couple-total{display:flex;justify-content:space-between;align-items:center;background:#eff1e5;border-radius:12px;padding:9px 10px;font-size:10px;margin-top:12px}.couple-total strong{font-size:14px}.couple-data .hint{font-size:9px;margin:8px 0 0}
+.workouts{gap:8px}.workout{background:#fffdf9;border-color:#e9e1d7;border-radius:16px;padding:11px;grid-template-columns:48px 1fr auto;box-shadow:0 3px 10px #56432b0a}.day{background:#eef0e3;color:#61764c;border-radius:12px}.day b{color:#34452e}.workout h3{color:#303a2c}.workout p{color:#807b73}.status{background:#f1eee8;color:#77736b}.status.done{background:#e9f0df;color:#627d4d}.status.next{background:#f9e7e1;color:#b86f62}
+.next-milestone{display:flex;gap:10px;align-items:center;background:#f8eae5;border:1px solid #f1d9d0;border-radius:17px;padding:13px;margin-top:14px}.milestone-heart{font-size:25px;color:#df8879}.next-milestone strong{font-size:12px;color:#4c453f}.next-milestone p{font-size:10px;color:#81766e;margin:3px 0 0}
+.tabs{background:#fffdf4ed;border-top:1px solid #e7dfd3;backdrop-filter:blur(16px);padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));justify-content:space-around}
+.tabs button{color:#89847c;padding:7px 12px;font-size:10px}.tabs button b{font-size:19px}.tabs button.active{color:#6e8755}
+#authGate{background:#f5f1e9}.authbox{background:#fffdf9;border-color:#e8e0d5;box-shadow:0 12px 35px #4b392018}.authbox h1{color:#34452e}.authmsg{color:#bf7769}
+.toolbar select,.field input,.field select,.field textarea{background:#fffdf9;color:#333b30;border-color:#e5ddd1}.field label{color:#77736b}
+.tablewrap,.table th,.table td{border-color:#e8e0d5}.table th{color:#817d76}.table td{color:#333b30}
+.card,.empty{background:#fffdf9;border-color:#e8e0d5;color:#303a2c}.sheet{background:#fffdf9;border-color:#e8e0d5;color:#303a2c}.sheet .hint{color:#817d76}
+.membercard{background:#f7f3ec;border-color:#e8e0d5}.memberstats{color:#77736b}.tag{color:#78915f}
+@media(max-width:650px){
+ .wrap{padding:10px 12px 22px}.photo-hero{height:330px;border-radius:22px}.photo-brand{left:15px;top:15px}.photo-title{font-size:20px}.race-count-card{left:12px;bottom:12px;width:70%;padding:11px 12px}.countdown{font-size:31px}
+ .goal-row{gap:7px}.goal-card{padding:11px 8px;gap:6px;border-radius:17px}.goal-icon{width:27px;height:27px;flex-basis:27px;font-size:16px}.goal-card .label{font-size:9px}.goal-card strong{font-size:clamp(14px,3.8vw,18px)}.goal-card small{font-size:8px}
+ .weekly-card{grid-template-columns:.9fr 1fr 1.15fr .75fr;padding:13px 8px;gap:4px}.weekly-ring{width:74px;height:74px;border-width:7px}.weekly-ring strong{font-size:15px}.weekly-ring span{font-size:9px}.weekly-stat{padding-left:6px}.weekly-stat span{font-size:8px;min-height:23px}.weekly-stat strong{font-size:13px}.weekly-stat small{font-size:8px}
+ .dashboard-grid{grid-template-columns:1fr;gap:9px}.data-card{padding:13px}.volume-chart{height:125px}.volume-track{height:80px}
+ .tabs button{padding:7px 8px;font-size:9px}.workout{grid-template-columns:45px 1fr}.workout .status{grid-column:2;justify-self:start}
+}
+@media(min-width:800px){.photo-hero{height:390px}.dashboard-grid{grid-template-columns:1fr 1fr}.goal-card{padding:17px}.goal-card strong{font-size:25px}}
 </style>
 </head>
 <body>
@@ -36,36 +81,42 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:
 </header>
 
 <section id="dashboard" class="view active">
-  <div class="hero">
-    <div class="eyebrow">Missão · Maratona 2027</div>
-    <h1>42,195 <span style="color:var(--lime)">KM</span></h1>
-    <div class="sub" id="raceLine">Meta: sub 5h · Defina a data da prova nas configurações</div>
-    <div class="hero-grid">
-      <div class="metric"><span>Ritmo-alvo</span><strong>7:06<span style="font-size:12px">/km</span></strong></div>
-      <div class="metric"><span>Semana atual</span><strong id="heroWeek">01/24</strong></div>
-      <div class="metric"><span>Volume da semana</span><strong id="heroVolume">0 km</strong></div>
-    </div>
-    <div class="progress"><i id="heroProgress"></i></div>
-    <div class="sub" id="progressLabel" style="margin-top:7px">0% dos treinos concluídos</div>
-  </div>
-  <div class="section-head"><h2>Resumo de performance</h2><span class="small muted" id="weekLabel">Semana 1</span></div>
-  <div class="cards">
-    <div class="card"><div class="label">Planejado</div><div class="value" id="plannedKm">29 km</div></div>
-    <div class="card"><div class="label">Realizado</div><div class="value" id="doneKm">0 km</div></div>
-    <div class="card"><div class="label">Treinos concluídos</div><div class="value" id="doneCount">0/3</div></div>
-  </div>
-  <div class="main-grid" style="margin-top:24px">
-    <div>
-      <div class="section-head"><h2>Treinos da semana</h2><button class="btn ghost small" data-goto="plan">Ver plano →</button></div>
-      <div class="workouts" id="dashWorkouts"></div>
-    </div>
-    <div>
-      <div class="section-head"><h2>Consistência</h2><span class="small muted">Últimas 6 semanas</span></div>
-      <div class="card" id="consistency"></div>
-      <div class="section-head"><h2 style="margin-top:10px">Próximo marco</h2></div>
-      <div class="card"><div class="eyebrow">Longão-chave</div><div class="value" id="nextLong">14 km</div><div class="sub" id="nextLongText">Construir base com conforto.</div></div>
+  <div class="photo-hero">
+    <img src="./couple-photo.jpg" alt="Franklin e Amanda correndo juntos" class="couple-photo">
+    <div class="photo-overlay"></div>
+    <div class="photo-brand"><div class="brand-mark">PM <span>♡</span></div><div><div class="photo-title">Projeto<br>Maratona PoA</div><div class="photo-subtitle">FRANKLIN + AMANDA <span>♥</span></div></div></div>
+    <button class="photo-bell" id="settingsShortcut" aria-label="Abrir configurações">⚙</button>
+    <div class="race-count-card">
+      <div class="race-name"><span class="race-calendar">▦</span><span><strong id="raceNameDisplay">Maratona de Porto Alegre</strong><small id="raceDateDisplay">06 de junho de 2027</small></span></div>
+      <div class="countdown" id="countdown">187 dias</div><div class="bridge-mark">♡</div>
     </div>
   </div>
+  <div class="goal-row">
+    <article class="goal-card goal-green"><div class="goal-icon">♧</div><div><span class="label">Meta da prova</span><strong>42,195 km</strong><small>Sub 5h · 7:06/km</small></div></article>
+    <article class="goal-card goal-neutral"><div class="goal-icon">◎</div><div><span class="label">Progresso do projeto</span><strong id="projectPercent">0%</strong><small id="progressLabel">0 de 72 treinos</small><div class="mini-progress"><i id="heroProgress"></i></div></div></article>
+    <article class="goal-card goal-coral"><div class="goal-icon">♡</div><div><span class="label">Meta do casal</span><strong>≥ 90%</strong><small>de consistência</small></div></article>
+  </div>
+  <div class="section-head"><div><h2>Semana atual</h2><span class="small muted" id="weekLabel">Semana 1 de 24</span></div><span class="planned-chip"><b id="plannedKm">29 km</b> planejados</span></div>
+  <div class="weekly-card">
+    <div class="weekly-ring"><div><strong id="doneKm">0 km</strong><span>realizados</span></div></div>
+    <div class="weekly-stat"><span>Ritmo-alvo</span><strong>7:06 <small>/km</small></strong></div>
+    <div class="weekly-stat"><span>Volume semanal</span><strong><b id="heroVolume">0 km</b><small> / <span id="weeklyPlannedInline">29</span> km</small></strong></div>
+    <div class="weekly-stat"><span>Treinos</span><strong id="doneCount">0 / 3</strong></div>
+  </div>
+  <div class="dashboard-grid">
+    <article class="data-card"><div class="card-heading"><span class="chart-icon">▥</span><h3>Evolução do volume</h3><small>8 semanas</small></div><div id="consistency" class="volume-chart"></div></article>
+    <article class="data-card couple-data">
+      <div class="card-heading"><span class="heart-icon">♡</span><h3>Quilometragem do casal</h3></div>
+      <div class="runner-line"><span class="runner-avatar franklin">F</span><div class="runner-info"><strong id="franklinName">Franklin</strong><div class="runner-bar"><i id="franklinBar"></i></div></div><b id="franklinKm">0 km</b></div>
+      <div class="runner-line"><span class="runner-avatar amanda">A</span><div class="runner-info"><strong id="amandaName">Amanda</strong><div class="runner-bar"><i id="amandaBar"></i></div></div><b id="amandaKm">0 km</b></div>
+      <div class="couple-total"><span>♥ &nbsp;Total do casal</span><strong id="coupleTotal">0 km</strong></div>
+      <p class="hint" id="coupleHint">Os resultados compartilhados aparecerão aqui quando os dois estiverem no grupo.</p>
+    </article>
+  </div>
+  <div class="section-head"><h2>Próximos treinos</h2><button class="btn ghost small" data-goto="plan">Ver plano →</button></div>
+  <div class="workouts" id="dashWorkouts"></div>
+  <div class="next-milestone"><span class="milestone-heart">♡</span><div><strong>Um passo de cada vez, juntos.</strong><p>Consistência vale mais do que pressa. A linha de chegada começa em cada treino.</p></div></div>
+  <div id="nextLong" hidden></div><div id="nextLongText" hidden></div>
 </section>
 
 <section id="plan" class="view">
@@ -110,8 +161,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:
 <section id="settings" class="view">
   <div class="section-head"><div><div class="eyebrow">Personal setup</div><h2>Configurações</h2></div></div>
   <div class="card">
-    <div class="field"><label>Data da maratona</label><input type="date" id="raceDate"></div>
-    <div class="field"><label>Nome da prova (opcional)</label><input id="raceName" placeholder="Ex.: Maratona de São Paulo"></div>
+    <div class="field"><label>Data da maratona</label><input type="date" id="raceDate" value="2027-06-06"></div>
+    <div class="field"><label>Nome da prova (opcional)</label><input id="raceName" placeholder="Maratona de Porto Alegre" value="Maratona de Porto Alegre"></div>
     <div class="field"><label>Meta de tempo</label><input value="04:59:00" id="goalTime" placeholder="04:59:00"></div>
     <button class="btn primary" id="saveSettings">Salvar configurações</button>
     <p class="hint">Ao definir a data, o app posiciona a semana 24 na semana da prova. A primeira semana começa 23 semanas antes. O calendário usa a semana de segunda a domingo.</p>
@@ -121,7 +172,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:
     <p class="hint">Seus registros são sincronizados na sua conta. Você pode exportar um backup JSON. Os demais participantes do grupo podem visualizar seus resultados, mas não editar seus registros.</p>
     <div class="actions"><button class="btn" id="backupBtn">Exportar backup JSON</button><button class="btn" id="restoreBtn">Importar backup JSON</button><button class="btn ghost" id="resetBtn">Reiniciar dados</button></div>
   </div>
-  <div class="section-head"><h2>Sobre o Projeto Maratona PoA</h2></div><div class="card"><p class="hint">Versão 2.0 · Login individual, sincronização em nuvem e visualização compartilhada entre participantes · Funciona offline após ser instalado/carregado uma primeira vez em endereço HTTPS. Não substitui orientação de treinador ou avaliação profissional.</p></div>
+  <div class="section-head"><h2>Sobre o Projeto Maratona PoA</h2></div><div class="card"><p class="hint">Versão 2.1 · Identidade visual do casal, data oficial da prova, login individual e sincronização compartilhada · Funciona offline após ser instalado/carregado uma primeira vez em endereço HTTPS. Não substitui orientação de treinador ou avaliação profissional.</p></div>
 </section>
 </div>
 
@@ -147,7 +198,7 @@ const sb = cloudReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON
 let currentUser=null, currentProject=null, cloudSaveTimer=null;
 function showAuth(message=""){document.getElementById("authGate").classList.add("show");document.getElementById("authMsg").textContent=message;}
 function hideAuth(){document.getElementById("authGate").classList.remove("show");}
-function defaultState(){return {settings:{raceDate:"",raceName:"",goalTime:"04:59:00"},logs:{},strength:[]};}
+function defaultState(){return {settings:{raceDate:"2027-06-06",raceName:"Maratona de Porto Alegre",goalTime:"04:59:00"},logs:{},strength:[]};}
 async function authenticate(mode){
   if(!cloudReady){showAuth("Configure URL e chave pública do Supabase no arquivo config.js e execute o SQL de instalação.");return;}
   const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,name=document.getElementById("authName").value.trim();
@@ -165,13 +216,16 @@ async function activateUser(user){
   hideAuth();
   const {data,error}=await sb.from("training_data").select("payload").eq("user_id",user.id).maybeSingle();
   if(error){showAuth("Não foi possível carregar seus dados: "+error.message);return;}
-  if(data?.payload){state={...defaultState(),...data.payload};}
+  if(data?.payload){state={...defaultState(),...data.payload};state.settings={...defaultState().settings,...(data.payload.settings||{})};}
   else {
     // Migra registros locais existentes uma única vez para a conta autenticada.
     const local=load(); state=local;
     const {error:upErr}=await sb.from("training_data").upsert({user_id:user.id,payload:state,display_name:user.user_metadata?.full_name||user.email},{onConflict:"user_id"});
     if(upErr){showAuth("Falha ao migrar os registros locais: "+upErr.message);return;}
   }
+  state.settings.raceDate="2027-06-06";
+  state.settings.raceName="Maratona de Porto Alegre";
+  await persistCloud();
   await loadProjectMembership(); fillSettings();render();
 }
 async function persistCloud(){
@@ -189,7 +243,7 @@ function renderProject(){
   const setup=document.getElementById("groupSetup"),area=document.getElementById("sharedArea");
   setup.style.display=currentProject?"none":"block";area.style.display=currentProject?"block":"none";
   document.getElementById("groupStatus").textContent=currentProject?"Grupo conectado":"Sem grupo";
-  if(currentProject){document.getElementById("myInviteCode").textContent=currentProject.invite_code;refreshShared();}
+  if(currentProject){document.getElementById("myInviteCode").textContent=currentProject.invite_code;refreshShared();renderCoupleDashboard();}
 }
 async function createGroup(){
   const {data,error}=await sb.rpc("create_marathon_project",{project_name:"Projeto Maratona PoA"});
@@ -256,7 +310,7 @@ const KEY="pace_marathon_v1";
 let state=defaultState();
 let selectedWeek=1, activeTab="dashboard", activeWorkout=null;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{settings:{raceDate:"",raceName:"",goalTime:"04:59:00"},logs:{},strength:[]}}catch(e){return {settings:{raceDate:"",raceName:"",goalTime:"04:59:00"},logs:{},strength:[]}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render();clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>persistCloud(),450)}
 function workoutId(w,d){return `${w}-${d}`}
 function weekStart(w){if(!state.settings.raceDate)return null;const race=new Date(state.settings.raceDate+"T12:00:00");const monday=new Date(race);monday.setDate(race.getDate()-((race.getDay()+6)%7));monday.setDate(monday.getDate()-(24-w)*7);return monday}
 function fmtDate(d){return d?d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):"Data a definir"}
@@ -270,9 +324,54 @@ function isDone(w,i){return !!(state.logs[workoutId(w,i)]||{}).done}
 function currentWeek(){if(!state.settings.raceDate)return 1;const start=weekStart(1),now=new Date();now.setHours(12,0,0,0);let diff=Math.floor((now-start)/604800000)+1;return Math.max(1,Math.min(24,diff))}
 function phase(w){return PHASES.find(p=>w>=p[0]&&w<=p[1])}
 function getWeekVolume(w){return [0,1,2].reduce((a,i)=>{let l=state.logs[workoutId(w,i)];return a+(l&&l.done?Number(l.distance||0):0)},0)}
-function setTab(tab){activeTab=tab;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===tab));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="plan")renderPlan();if(tab==="history")renderHistory();if(tab==="settings")fillSettings();if(tab==="project")renderProject()}
+function setTab(tab){activeTab=tab;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===tab));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="plan")renderPlan();if(tab==="history")renderHistory();if(tab==="settings")fillSettings();if(tab==="project")renderProject();if(tab==="dashboard")renderCoupleDashboard()}
 function workoutCard(w,i,compact=false){let p=PLAN[w-1][i],l=state.logs[workoutId(w,i)],done=l&&l.done,d=dateFor(w,i);let status=done?"Concluído":(w===currentWeek()&&i===0&&!weekLogs(w).length)?"Próximo":"Pendente";return `<div class="workout" data-workout="${w}-${i}"><div class="day">${DAYS[i]}<b>${p[0]===42.195?"42K":fmtKm(p[0])}</b></div><div><h3>${p[1]}</h3><p>${d?fmtDate(new Date(d+"T12:00:00"))+" · ":""}${p[2]}</p></div><span class="status ${done?"done":status==="Próximo"?"next":""}">${done?"✓ "+status:status}</span></div>`}
-function renderDashboard(){let w=currentWeek(),p=PLAN[w-1],planned=totalPlanned(w),done=weekLogs(w).reduce((a,l)=>a+Number(l.distance||0),0),count=weekLogs(w).filter(x=>x.done).length;document.getElementById("heroWeek").textContent=String(w).padStart(2,"0")+"/24";document.getElementById("heroVolume").textContent=fmtKm(done)+" km";document.getElementById("weekLabel").textContent="Semana "+w;document.getElementById("plannedKm").textContent=fmtKm(planned)+" km";document.getElementById("doneKm").textContent=fmtKm(done)+" km";document.getElementById("doneCount").textContent=count+"/3";let all=Object.values(state.logs).filter(x=>x.done).length;document.getElementById("heroProgress").style.width=(all/72*100)+"%";document.getElementById("progressLabel").textContent=all+" de 72 sessões registradas · "+Math.round(all/72*100)+"%";document.getElementById("dashWorkouts").innerHTML=p.map((_,i)=>workoutCard(w,i,true)).join("");let upcoming=PLAN.slice(w-1).findIndex(x=>x[2][0]>0);let nw=Math.min(24,w+Math.max(0,upcoming));document.getElementById("nextLong").textContent=fmtKm(PLAN[nw-1][2][0])+" km";document.getElementById("nextLongText").textContent="Semana "+nw+" · "+PLAN[nw-1][2][1];document.getElementById("consistency").innerHTML=Array.from({length:6},(_,j)=>{let ww=Math.max(1,w-5+j),v=getWeekVolume(ww),pl=totalPlanned(ww);return `<div class="barrow"><span>S${ww}</span><div class="bar"><i style="width:${Math.min(100,v/Math.max(pl,1)*100)}%"></i></div><b>${fmtKm(v)} km</b></div>`}).join("");let race=state.settings.raceDate?new Date(state.settings.raceDate+"T12:00:00").toLocaleDateString("pt-BR"):"Defina a data da prova";document.getElementById("raceLine").textContent=(state.settings.raceName?state.settings.raceName+" · ":"")+race+" · Meta: "+state.settings.goalTime+" (sub 5h)"}
+function renderDashboard(){
+  const w=currentWeek(),planned=totalPlanned(w),done=weekLogs(w).reduce((a,l)=>a+Number(l.distance||0),0),count=weekLogs(w).filter(x=>x.done).length;
+  const all=Object.values(state.logs).filter(x=>x.done).length,percent=Math.round(all/72*100);
+  document.getElementById("weekLabel").textContent="Semana "+w+" de 24";
+  document.getElementById("plannedKm").textContent=fmtKm(planned)+" km";
+  document.getElementById("weeklyPlannedInline").textContent=fmtKm(planned);
+  document.getElementById("doneKm").textContent=fmtKm(done)+" km";
+  document.getElementById("heroVolume").textContent=fmtKm(done)+" km";
+  document.getElementById("doneCount").textContent=count+" / 3";
+  document.getElementById("heroProgress").style.width=percent+"%";
+  document.getElementById("projectPercent").textContent=percent+"%";
+  document.getElementById("progressLabel").textContent=all+" de 72 treinos concluídos";
+  document.getElementById("dashWorkouts").innerHTML=PLAN[w-1].map((_,i)=>workoutCard(w,i,true)).join("");
+  document.getElementById("consistency").innerHTML=Array.from({length:8},(_,j)=>{
+    const ww=Math.max(1,w-7+j),v=getWeekVolume(ww),pl=totalPlanned(ww),height=Math.max(3,Math.min(100,v/Math.max(pl,1)*100));
+    return `<div class="volume-col"><div class="volume-value">${fmtKm(v)}</div><div class="volume-track"><i style="height:${height}%"></i></div><span>S${ww}</span></div>`;
+  }).join("");
+  const raceDate=state.settings.raceDate||"2027-06-06",race=new Date(raceDate+"T12:00:00");
+  const today=new Date();today.setHours(0,0,0,0);
+  const raceDay=new Date(raceDate+"T00:00:00");
+  const days=Math.max(0,Math.ceil((raceDay-today)/86400000));
+  document.getElementById("countdown").textContent=days+" dias";
+  document.getElementById("raceNameDisplay").textContent=state.settings.raceName||"Maratona de Porto Alegre";
+  document.getElementById("raceDateDisplay").textContent=race.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+  const upcoming=PLAN.slice(w-1).findIndex(x=>x[2][0]>0),nw=Math.min(24,w+Math.max(0,upcoming));
+  document.getElementById("nextLong").textContent=fmtKm(PLAN[nw-1][2][0])+" km";
+  document.getElementById("nextLongText").textContent="Semana "+nw+" · "+PLAN[nw-1][2][1];
+}
+async function renderCoupleDashboard(){
+  if(!currentProject||!sb)return;
+  const hint=document.getElementById("coupleHint");
+  const {data,error}=await sb.rpc("get_marathon_project_results");
+  if(error){hint.textContent="Não foi possível atualizar os dados compartilhados.";return;}
+  const people=(data||[]).map(m=>({name:m.display_name||"Participante",payload:m.payload||{}}));
+  const franklin=people.find(p=>/franklin/i.test(p.name)),amanda=people.find(p=>/amanda/i.test(p.name));
+  const totalKm=person=>Object.values(person?.payload?.logs||{}).filter(x=>x.done).reduce((a,x)=>a+Number(x.distance||0),0);
+  const fkm=totalKm(franklin),akm=totalKm(amanda),max=Math.max(fkm,akm,1);
+  document.getElementById("franklinName").textContent=franklin?.name||"Franklin";
+  document.getElementById("amandaName").textContent=amanda?.name||"Amanda";
+  document.getElementById("franklinKm").textContent=fmtKm(fkm)+" km";
+  document.getElementById("amandaKm").textContent=fmtKm(akm)+" km";
+  document.getElementById("franklinBar").style.width=(fkm/max*100)+"%";
+  document.getElementById("amandaBar").style.width=(akm/max*100)+"%";
+  document.getElementById("coupleTotal").textContent=fmtKm(fkm+akm)+" km";
+  hint.textContent=people.length===2?"Resultados sincronizados entre Franklin e Amanda.":"Aguardando a entrada do segundo participante.";
+}
 function renderPlan(){document.getElementById("weekStrip").innerHTML=PLAN.map((_,i)=>`<button class="week-pill ${selectedWeek===i+1?"active":""}" data-week="${i+1}">S${String(i+1).padStart(2,"0")}</button>`).join("");let p=phase(selectedWeek);document.getElementById("phaseName").textContent=p[2];document.getElementById("phaseHint").textContent=p[3];document.getElementById("weekTotal").textContent=fmtKm(totalPlanned(selectedWeek))+" km";document.getElementById("planWorkouts").innerHTML=PLAN[selectedWeek-1].map((_,i)=>workoutCard(selectedWeek,i)).join("")}
 function renderHistory(){let entries=Object.entries(state.logs).filter(([k,v])=>v.done).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));let km=entries.reduce((a,[k,v])=>a+Number(v.distance||0),0),secs=entries.reduce((a,[k,v])=>a+durationSecs(v.time),0);document.getElementById("totalKm").textContent=fmtKm(km);document.getElementById("totalRuns").textContent=entries.length;document.getElementById("avgPace").textContent=fmtPace(km,secs);let w=currentWeek();document.getElementById("historyBars").innerHTML=Array.from({length:8},(_,j)=>{let ww=Math.max(1,w-7+j),v=getWeekVolume(ww);return `<div class="barrow"><span>S${ww}</span><div class="bar"><i style="width:${Math.min(100,v/35*100)}%"></i></div><b>${fmtKm(v)} km</b></div>`}).join("");document.getElementById("historyRows").innerHTML=entries.length?entries.map(([k,v])=>{let [ww,ii]=k.split("-").map(Number);return `<tr><td>${v.date?new Date(v.date+"T12:00:00").toLocaleDateString("pt-BR"):"Semana "+ww}</td><td>${PLAN[ww-1][ii][1]}</td><td>${fmtKm(v.distance)} km</td><td>${v.time||"—"}</td><td>${fmtPace(v.distance,durationSecs(v.time))}</td></tr>`}).join(""):`<tr><td colspan="5" class="muted">Nenhuma corrida registrada ainda.</td></tr>`;document.getElementById("strengthList").innerHTML=state.strength.length?state.strength.slice().reverse().map(x=>`<div class="workout"><div class="day">FORÇA</div><div><h3>${x.type}</h3><p>${x.date} · ${x.notes||"Sem observações"}</p></div><span class="status done">Registrado</span></div>`).join(""):`<div class="empty">Registre suas sessões de musculação para acompanhar a consistência.</div>`}
 function fillSettings(){document.getElementById("raceDate").value=state.settings.raceDate||"";document.getElementById("raceName").value=state.settings.raceName||"";document.getElementById("goalTime").value=state.settings.goalTime||"04:59:00"}
@@ -282,11 +381,11 @@ function saveWorkout(done){let {w,i}=activeWorkout,k=workoutId(w,i);state.logs[k
 function closeModal(){document.getElementById("modal").classList.remove("open")}
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pace-marathon-backup.json";a.click();URL.revokeObjectURL(a.href)}
 function importData(file){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.logs)throw Error();state=x;save();alert("Backup importado.")}catch(e){alert("Arquivo inválido.")}};r.readAsText(file)}
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>setTab(b.dataset.goto));document.getElementById("settingsBtn").onclick=()=>setTab("settings");document.getElementById("closeModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>setTab(b.dataset.goto));document.getElementById("settingsBtn").onclick=()=>setTab("settings");document.getElementById("settingsShortcut").onclick=()=>setTab("settings");document.getElementById("closeModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 document.getElementById("weekStrip").onclick=e=>{let b=e.target.closest("[data-week]");if(b){selectedWeek=Number(b.dataset.week);renderPlan()}};document.addEventListener("click",e=>{let c=e.target.closest("[data-workout]");if(c){let [w,i]=c.dataset.workout.split("-").map(Number);openWorkout(w,i)}});
-document.getElementById("saveSettings").onclick=()=>{state.settings={raceDate:document.getElementById("raceDate").value,raceName:document.getElementById("raceName").value,goalTime:document.getElementById("goalTime").value||"04:59:00"};save();alert("Configurações salvas.")};
+document.getElementById("saveSettings").onclick=()=>{state.settings={raceDate:"2027-06-06",raceName:"Maratona de Porto Alegre",goalTime:document.getElementById("goalTime").value||"04:59:00"};save();fillSettings();alert("Configurações salvas.")};
 document.getElementById("exportBtn").onclick=exportData;document.getElementById("backupBtn").onclick=exportData;document.getElementById("restoreBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("importBtn").onclick=()=>document.getElementById("fileInput").click();document.getElementById("fileInput").onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=""};
-document.getElementById("resetBtn").onclick=()=>{if(confirm("Apagar todos os registros deste dispositivo? Exporte um backup antes, se necessário.")){state={settings:{raceDate:"",raceName:"",goalTime:"04:59:00"},logs:{},strength:[]};save();fillSettings()}};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Apagar todos os registros deste dispositivo? Exporte um backup antes, se necessário.")){state={settings:{raceDate:"2027-06-06",raceName:"Maratona de Porto Alegre",goalTime:"04:59:00"},logs:{},strength:[]};save();fillSettings()}};
 document.getElementById("addStrength").onclick=()=>{document.getElementById("modalTitle").textContent="Registrar musculação";document.getElementById("modalBody").innerHTML=`<div class="field"><label>Tipo de sessão</label><select id="sType"><option>Força — membros inferiores</option><option>Força — membros superiores</option><option>Core e estabilidade</option><option>Mobilidade / recuperação</option><option>Treino geral</option></select></div><div class="field"><label>Data</label><input id="sDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Observações</label><textarea id="sNotes"></textarea></div><div class="actions"><button class="btn primary" id="sSave">Salvar sessão</button></div>`;document.getElementById("modal").classList.add("open");document.getElementById("sSave").onclick=()=>{state.strength.push({type:document.getElementById("sType").value,date:document.getElementById("sDate").value,notes:document.getElementById("sNotes").value});save();closeModal()}};
 document.getElementById("settingsBtn").title="Configurações";document.getElementById("settingsBtn").onclick=()=>setTab("settings");
 fillSettings();render();

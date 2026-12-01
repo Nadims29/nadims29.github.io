@@ -1,10 +1,17 @@
 {
   "name": "Projeto Maratona PoA",
   "short_name": "Maratona PoA",
-  "description": "Projeto de preparação para maratona — Franklin e Amanda.",
+  "description": "Franklin e Amanda rumo à Maratona de Porto Alegre em 06 de junho de 2027.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#101820",
-  "theme_color": "#101820",
-  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "background_color": "#F5F1E9",
+  "theme_color": "#F5F1E9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
