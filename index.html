@@ -741,3 +741,47 @@ header.top{display:none!important}
 
 header.top{display:none!important}
 </style>
+
+<style>
+/* v3.1 — restaura o enquadramento panorâmico aprovado na v2.7 */
+.photo-hero{
+  height:clamp(235px,44vw,305px)!important;
+  aspect-ratio:auto!important;
+  margin:0 0 8px!important;
+  position:relative!important;
+  overflow:hidden!important;
+  border-radius:0 0 18px 18px!important;
+  background:#f8f4e9!important;
+}
+.couple-photo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 39%!important;
+  background:transparent!important;
+}
+.photo-overlay{
+  background:linear-gradient(90deg,#f8f4e9f5 0%,#f8f4e9e8 22%,#f8f4e98a 39%,transparent 61%),
+             linear-gradient(0deg,#1c2a2050 0%,transparent 31%)!important;
+}
+.hero-brand{
+  left:12px!important;
+  top:29px!important;
+  width:48%!important;
+  gap:4px!important;
+}
+.hero-brand-copy strong{
+  font-size:clamp(17px,4.1vw,23px)!important;
+  line-height:1.0!important;
+}
+.hero-brand-copy span{font-size:8px!important;margin-top:0!important}
+.hero-heart-one{left:90px!important;top:-5px!important;font-size:23px!important}
+.hero-heart-two{left:205px!important;top:102px!important;font-size:21px!important}
+.hero-swoosh{left:0!important;top:132px!important;width:55%!important;height:26px!important}
+.race-count-card{width:46%!important;left:9px!important;bottom:8px!important}
+@media(min-width:651px){
+  .photo-hero{height:clamp(300px,48vw,430px)!important}
+  .hero-brand{left:24px!important;top:34px!important;width:43%!important;max-width:310px!important}
+}
+</style>
