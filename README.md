@@ -1,9 +1,9 @@
-# Projeto Maratona PoA — versão 2.1
+# Projeto Maratona PoA — versão 2.3
 
-Aplicativo PWA de preparação para a Maratona de Porto Alegre em 06/06/2027, para Franklin e Amanda.
+PWA para Franklin e Amanda se prepararem para a Maratona de Porto Alegre em 06/06/2027.
 
-A versão 2.1 traz identidade visual clara em off-white, verde-sálvia e coral, foto do casal no cabeçalho, detalhes discretos de coração e painel com métricas individuais e conjuntas.
+Versão 2.3: redesign do dashboard baseado na referência visual enviada pelo usuário, com banner fotográfico horizontal, marca sobre a área clara, cards compactos, resumo semanal e gráficos lado a lado.
 
-Mantém login individual, Supabase, planejamentos separados, registro de corridas e musculação e visualização compartilhada dos resultados.
+Mantém integração Supabase, autenticação individual, planos e registros individuais e visualização compartilhada do grupo.
 
-Para publicar, substitua os arquivos na raiz do repositório GitHub Pages, incluindo `couple-photo.jpg`, e aguarde o deploy.
+Para publicar, substitua os arquivos na raiz do GitHub Pages e inclua `couple-photo.jpg`.

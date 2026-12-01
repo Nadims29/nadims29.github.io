@@ -86,6 +86,126 @@ body{background:linear-gradient(180deg,#f4f0e8 0%,#fbf9f5 45%,#f4f0e8 100%);colo
  .goal-row{margin-top:9px}
 }
 </style>
+
+<style>
+/* Projeto Maratona PoA — versão 2.3: composição baseada na referência enviada */
+:root{--sage:#82966b;--sage-dark:#425638;--sage-pale:#edf1df;--coral:#df8879;--coral-pale:#fae9e3;--cream:#f7f2e9;--ink:#242b22;--muted:#77766f}
+body{background:#f7f2e9;color:var(--ink)}
+.wrap{max-width:1120px;padding:5px 12px 22px}
+.top{min-height:35px;margin:0 0 5px;padding:0;justify-content:flex-end}
+.project-wordmark{display:none!important}
+.top-actions{gap:7px}
+.top-actions .userchip{font-size:10px;color:#777}
+.iconbtn{width:35px;height:35px;min-width:35px;border-radius:50%;background:#fffdf7;border:1px solid #e8e0d5;color:#425638;box-shadow:0 2px 6px #44351b0b}
+.photo-hero{height:230px;margin:0 0 9px;border-radius:22px;box-shadow:0 5px 16px #51452d14;overflow:hidden;background:#e9e5da}
+.couple-photo{object-fit:cover;object-position:center 47%;filter:none}
+.photo-overlay{background:linear-gradient(90deg,#f8f4e9f2 0%,#f8f4e9d9 24%,#f8f4e95c 42%,transparent 66%),linear-gradient(0deg,#17231c42 0%,transparent 38%)}
+.hero-brand{position:absolute;z-index:2;left:17px;top:20px;width:43%;max-width:240px;color:#34472e;display:flex;align-items:flex-start;gap:7px}
+.hero-runner{font-size:27px;line-height:1.1;filter:saturate(.7)}
+.hero-brand-copy strong{display:block;font-size:20px;line-height:1.02;letter-spacing:-.045em;font-weight:900}
+.hero-brand-copy span{display:block;margin-top:7px;font-size:10px;letter-spacing:.01em;color:#a66e65;font-weight:750;white-space:nowrap}
+.hero-brand-copy span b{color:var(--coral);font-size:13px}
+.hero-heart{position:absolute;color:var(--coral);font-size:30px;line-height:1;opacity:.82}
+.hero-heart-one{left:68px;top:54px}.hero-heart-two{right:-7px;top:17px;font-size:24px}
+.race-count-card{left:12px;bottom:11px;width:min(47%,300px);padding:9px 11px 8px;border-radius:16px;background:#fffdf3ed;border:1px solid #fff;box-shadow:0 3px 12px #45361c20;backdrop-filter:blur(8px)}
+.race-name{gap:7px}.race-calendar{font-size:20px}.race-name strong{font-size:11px}.race-name small{font-size:9px}
+.countdown{font-size:28px;margin-top:3px;color:#354b2d;line-height:1.05}
+.bridge-mark{font-size:20px;right:10px;bottom:8px}
+.goal-row{gap:7px;margin:8px 0 10px}
+.goal-card{padding:9px 8px;gap:7px;border-radius:16px;align-items:center;box-shadow:0 2px 8px #51452d0d}
+.goal-green{background:#f0f2e5}.goal-neutral{background:#fffdf9}.goal-coral{background:#fae9e3}
+.goal-icon{width:27px;height:27px;flex-basis:27px;font-size:15px}
+.goal-card .label{font-size:9px;line-height:1.15}
+.goal-card strong{font-size:clamp(14px,3.7vw,19px);margin:3px 0 2px;letter-spacing:-.035em}
+.goal-card small{font-size:8px;line-height:1.2}
+.mini-progress{height:4px;margin-top:4px}
+.section-head{margin:10px 2px 7px}
+.section-head h2{font-size:15px}
+.section-head .small{font-size:10px}
+.planned-chip{padding:6px 9px;font-size:9px}
+.planned-chip b{font-size:10px}
+.weekly-card{grid-template-columns:1fr 1fr 1.12fr .85fr;gap:5px;padding:10px 8px;border-radius:17px;box-shadow:0 2px 9px #51452d0d}
+.weekly-ring{width:67px;height:67px;border-width:6px}
+.weekly-ring strong{font-size:14px}.weekly-ring span{font-size:8px}
+.weekly-stat{padding-left:6px}.weekly-stat span{font-size:8px;min-height:19px}.weekly-stat strong{font-size:13px}.weekly-stat small{font-size:8px}
+.dashboard-grid{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.data-card{padding:10px;border-radius:16px;box-shadow:0 2px 8px #51452d0d}
+.card-heading{gap:5px;margin-bottom:7px;flex-wrap:wrap}
+.card-heading h3{font-size:10px;white-space:normal;line-height:1.15}
+.card-heading small{font-size:8px}
+.chart-icon{font-size:15px}.heart-icon{font-size:18px}
+.volume-chart{height:105px;gap:3px}
+.volume-col{gap:3px}.volume-value{font-size:7px;min-height:8px}.volume-track{height:68px;width:78%}.volume-col span{font-size:8px}
+.runner-line{gap:5px;margin:8px 0}
+.runner-avatar{width:25px;height:25px;flex-basis:25px;font-size:11px}
+.runner-info strong{font-size:9px}.runner-line>b{font-size:9px}
+.runner-bar{height:5px;margin-top:3px}
+.couple-total{padding:7px;border-radius:10px;font-size:8px;margin-top:8px}
+.couple-total strong{font-size:11px}
+.couple-data .hint{font-size:7px;line-height:1.25;margin-top:5px}
+.section-head:has(+.workouts){margin-top:10px}
+.workouts{gap:6px}
+.workout{padding:8px 9px;border-radius:13px;grid-template-columns:38px 1fr auto;gap:8px}
+.day{border-radius:10px;font-size:8px}.day b{font-size:15px}
+.workout h3{font-size:11px}.workout p{font-size:9px}
+.workout .status{font-size:8px;padding:4px 6px}
+.next-milestone{padding:9px 10px;margin-top:9px;border-radius:13px}
+.milestone-heart{font-size:19px}.next-milestone strong{font-size:10px}.next-milestone p{font-size:8px}
+.tabs{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom));background:#fffaf0f2}
+.tabs button{font-size:9px;padding:6px 8px}.tabs button b{font-size:17px}
+@media(max-width:650px){
+ .wrap{padding:4px 10px 18px}
+ .top{min-height:29px;margin-bottom:4px}
+ .top-actions{gap:5px}
+ .iconbtn{width:32px;height:32px;min-width:32px}
+ .photo-hero{height:205px;margin-bottom:7px;border-radius:18px}
+ .couple-photo{object-position:center 46%}
+ .hero-brand{left:12px;top:14px;width:44%;gap:5px}
+ .hero-runner{font-size:22px}
+ .hero-brand-copy strong{font-size:17px}
+ .hero-brand-copy span{font-size:8px;margin-top:5px}
+ .hero-heart-one{left:55px;top:43px;font-size:24px}
+ .hero-heart-two{right:-5px;top:10px;font-size:20px}
+ .race-count-card{left:9px;bottom:9px;width:48%;padding:7px 9px;border-radius:13px}
+ .race-calendar{font-size:17px}.race-name strong{font-size:9px}.race-name small{font-size:8px}
+ .countdown{font-size:24px}
+ .goal-row{gap:5px;margin:7px 0 8px}
+ .goal-card{padding:8px 6px;gap:5px;border-radius:13px}
+ .goal-icon{width:23px;height:23px;flex-basis:23px;font-size:13px}
+ .goal-card .label{font-size:8px}
+ .goal-card strong{font-size:clamp(12px,3.5vw,16px)}
+ .goal-card small{font-size:7px}
+ .section-head{margin:8px 2px 6px}
+ .section-head h2{font-size:14px}
+ .planned-chip{font-size:8px;padding:5px 7px}
+ .weekly-card{grid-template-columns:.92fr 1fr 1.12fr .78fr;padding:8px 5px;gap:3px;border-radius:14px}
+ .weekly-ring{width:58px;height:58px;border-width:5px}
+ .weekly-ring strong{font-size:12px}.weekly-ring span{font-size:7px}
+ .weekly-stat{padding-left:4px}.weekly-stat span{font-size:7px;min-height:17px}.weekly-stat strong{font-size:11px}.weekly-stat small{font-size:7px}
+ .dashboard-grid{grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+ .data-card{padding:8px;border-radius:13px}
+ .card-heading{gap:4px;margin-bottom:6px}
+ .card-heading h3{font-size:9px}
+ .card-heading small{font-size:7px}
+ .volume-chart{height:92px}.volume-track{height:59px}
+ .volume-value{font-size:6px}.volume-col span{font-size:7px}
+ .runner-line{gap:4px;margin:7px 0}
+ .runner-avatar{width:22px;height:22px;flex-basis:22px;font-size:10px}
+ .runner-info strong,.runner-line>b{font-size:8px}
+ .runner-bar{height:4px}
+ .couple-total{font-size:7px;padding:6px}.couple-total strong{font-size:10px}
+ .couple-data .hint{font-size:6px}
+ .workout{grid-template-columns:34px 1fr auto;padding:7px;gap:6px}
+ .workout h3{font-size:10px}.workout p{font-size:8px}
+ .workout .status{font-size:7px}
+ .tabs button{font-size:8px;padding:5px 6px}
+ .tabs button b{font-size:16px}
+}
+@media(min-width:800px){
+ .photo-hero{height:300px}
+ .dashboard-grid{grid-template-columns:1fr 1fr}
+}
+</style>
 </head>
 <body>
 <div id="authGate"><div class="authbox">
@@ -101,7 +221,7 @@ body{background:linear-gradient(180deg,#f4f0e8 0%,#fbf9f5 45%,#f4f0e8 100%);colo
 
 <div class="wrap">
 <header class="top">
-  <div class="brand project-wordmark"><div><span>PROJETO MARATONA PoA</span><small>FRANKLIN + AMANDA <i>♥</i></small></div></div>
+  <div class="brand project-wordmark" aria-hidden="true"></div>
   <div class="top-actions"><span class="userchip" id="userChip"></span><button class="iconbtn" id="signOutBtn" title="Sair">⇥</button><button class="iconbtn" id="exportBtn" title="Exportar dados">↥</button><button class="iconbtn" id="settingsBtn" title="Configurações">⚙</button></div>
 </header>
 
@@ -109,6 +229,15 @@ body{background:linear-gradient(180deg,#f4f0e8 0%,#fbf9f5 45%,#f4f0e8 100%);colo
   <div class="photo-hero">
     <img src="./couple-photo.jpg" alt="Franklin e Amanda correndo juntos" class="couple-photo">
     <div class="photo-overlay"></div>
+    <div class="hero-brand">
+      <div class="hero-runner">🏃</div>
+      <div class="hero-brand-copy">
+        <strong>Projeto<br>Maratona PoA</strong>
+        <span>Franklin + Amanda <b>♥</b></span>
+      </div>
+      <span class="hero-heart hero-heart-one">♡</span>
+      <span class="hero-heart hero-heart-two">♡</span>
+    </div>
     <div class="race-count-card">
       <div class="race-name"><span class="race-calendar">▦</span><span><strong id="raceNameDisplay">Maratona de Porto Alegre</strong><small id="raceDateDisplay">06 de junho de 2027</small></span></div>
       <div class="countdown" id="countdown">187 dias</div><div class="bridge-mark">♡</div>

@@ -4,8 +4,8 @@
   "description": "Franklin e Amanda rumo à Maratona de Porto Alegre em 06 de junho de 2027.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F5F1E9",
-  "theme_color": "#F5F1E9",
+  "background_color": "#F7F2E9",
+  "theme_color": "#F7F2E9",
   "icons": [
     {
       "src": "./icon.svg",
