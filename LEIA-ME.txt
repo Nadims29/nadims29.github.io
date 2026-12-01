@@ -28,3 +28,11 @@ VERSÃO 2.9
 - Mantida a remoção dos botões superiores em todas as páginas.
 - Backup e sair da conta permanecem na aba Ajustes.
 - Cache atualizado para v2.9.
+
+
+VERSÃO 3.0
+- Fotografia do banner refeita diretamente a partir da foto original enviada.
+- Removido o fundo duplicado que podia gerar faixas/desalinhamento na imagem.
+- Imagem exibida em uma única camada com object-fit: cover, preservando o enquadramento do casal.
+- Demais elementos visuais da página inicial e remoção dos botões superiores mantidos.
+- Cache atualizado para v3.0.
